@@ -1,18 +1,20 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_putchar.c                                       :+:      :+:    :+:   */
+/*   ft_tolower.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: njun-hao <njun-hao@student.42kl.edu.m      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/20 17:51:29 by njun-hao          #+#    #+#             */
-/*   Updated: 2026/11/20 17:51:44 by njun-hao         ###   ########.fr       */
+/*   Created: 2026/11/23 20:36:52 by njun-hao          #+#    #+#             */
+/*   Updated: 2026/11/23 20:38:40 by njun-hao         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include <unistd.h>
+#include "headers.h"
 
-void	ft_putchar(char c)
+int	ft_tolower(int c)
 {
-	write(1, &c, 1);
+	if (c >= 'A' && c <= 'Z')
+		return (c + 32);
+	return (c);
 }
