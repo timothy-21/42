@@ -6,11 +6,11 @@
 /*   By: njun-hao <njun-hao@student.42kl.edu.m      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/20 19:01:42 by njun-hao          #+#    #+#             */
-/*   Updated: 2026/11/20 19:04:52 by njun-hao         ###   ########.fr       */
+/*   Updated: 2026/11/25 14:35:11 by njun-hao         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "headers.h"
+#include "libft.h"
 
 size_t	ft_strlen(const char *s)
 {

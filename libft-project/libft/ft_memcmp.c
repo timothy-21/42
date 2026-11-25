@@ -6,11 +6,11 @@
 /*   By: njun-hao <njun-hao@student.42kl.edu.m      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 21:17:36 by njun-hao          #+#    #+#             */
-/*   Updated: 2026/11/23 21:58:55 by njun-hao         ###   ########.fr       */
+/*   Updated: 2026/11/25 14:34:15 by njun-hao         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "headers.h"
+#include "libft.h"
 
 int	ft_memcmp(const void *s1, const void *s2, size_t n)
 {

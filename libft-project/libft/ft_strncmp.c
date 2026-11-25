@@ -6,11 +6,11 @@
 /*   By: njun-hao <njun-hao@student.42kl.edu.m      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 20:53:32 by njun-hao          #+#    #+#             */
-/*   Updated: 2026/11/23 21:05:17 by njun-hao         ###   ########.fr       */
+/*   Updated: 2026/11/25 14:35:17 by njun-hao         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "headers.h"
+#include "libft.h"
 
 int	ft_strncmp(const char *s1, const char *s2, size_t n)
 {

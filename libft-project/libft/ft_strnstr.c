@@ -6,11 +6,11 @@
 /*   By: njun-hao <njun-hao@student.42kl.edu.m      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 21:59:06 by njun-hao          #+#    #+#             */
-/*   Updated: 2026/11/23 22:21:15 by njun-hao         ###   ########.fr       */
+/*   Updated: 2026/11/25 14:35:23 by njun-hao         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "headers.h"
+#include "libft.h"
 
 /*
 	Locates the first occurrence of the null-term'ed string little in big

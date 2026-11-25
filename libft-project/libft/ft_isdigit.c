@@ -6,11 +6,11 @@
 /*   By: njun-hao <njun-hao@student.42kl.edu.m      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/20 17:21:49 by njun-hao          #+#    #+#             */
-/*   Updated: 2026/11/20 18:55:11 by njun-hao         ###   ########.fr       */
+/*   Updated: 2026/11/25 14:33:55 by njun-hao         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "headers.h"
+#include "libft.h"
 
 int	ft_isdigit(int c)
 {

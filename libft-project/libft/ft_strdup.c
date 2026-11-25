@@ -6,11 +6,11 @@
 /*   By: njun-hao <njun-hao@student.42kl.edu.my>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 18:05:01 by njun-hao          #+#    #+#             */
-/*   Updated: 2026/11/24 18:13:02 by njun-hao         ###   ########.fr       */
+/*   Updated: 2026/11/25 14:34:54 by njun-hao         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "headers.h"
+#include "libft.h"
 
 char	*ft_strdup(const char *s)
 {

@@ -6,11 +6,11 @@
 /*   By: njun-hao <njun-hao@student.42kl.edu.m      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 14:53:31 by njun-hao          #+#    #+#             */
-/*   Updated: 2026/11/23 15:00:16 by njun-hao         ###   ########.fr       */
+/*   Updated: 2026/11/25 14:34:23 by njun-hao         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "headers.h"
+#include "libft.h"
 
 /*
 	The memcpy() function copies n bytes
