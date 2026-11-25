@@ -6,15 +6,11 @@
 /*   By: njun-hao <njun-hao@student.42kl.edu.m      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 20:37:50 by njun-hao          #+#    #+#             */
-/*   Updated: 2026/11/23 20:47:32 by njun-hao         ###   ########.fr       */
+/*   Updated: 2026/11/24 18:17:54 by njun-hao         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "headers.h"
-
-/*
-
-*/
 
 char	*ft_strchr(const char *s, int c)
 {

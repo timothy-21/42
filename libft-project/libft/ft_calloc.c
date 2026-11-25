@@ -6,7 +6,7 @@
 /*   By: njun-hao <njun-hao@student.42kl.edu.m      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 22:42:46 by njun-hao          #+#    #+#             */
-/*   Updated: 2026/11/23 23:00:02 by njun-hao         ###   ########.fr       */
+/*   Updated: 2026/11/24 18:24:56 by njun-hao         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,7 +30,7 @@ void	test(void *f(size_t, size_t))
 	int		n;
 	int		size;
 
-	size = 5;
+	size = 0;
 	p = (char *)f(size, size);
 	n = 0;
 	printf("\n");
