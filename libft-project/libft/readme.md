@@ -30,9 +30,3 @@ make re
 -	google
 -	man
 -	https://www3.ntu.edu.sg/home/ehchua/programming/java/datarepresentation.html
-
-##	Functions
-
-
-
-

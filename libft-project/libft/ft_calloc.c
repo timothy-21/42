@@ -6,7 +6,7 @@
 /*   By: njun-hao <njun-hao@student.42kl.edu.m      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 22:42:46 by njun-hao          #+#    #+#             */
-/*   Updated: 2026/11/25 14:33:26 by njun-hao         ###   ########.fr       */
+/*   Updated: 2026/11/25 22:32:04 by njun-hao         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,6 +16,8 @@ void	*ft_calloc(size_t nmemb, size_t size)
 {
 	void	*p;
 
+	if ((size_t)-1 / nmemb < size)
+		return (0);
 	if (nmemb == 0 || size == 0)
 		return (malloc(0));
 	p = malloc(nmemb * size);

@@ -6,7 +6,7 @@
 /*   By: njun-hao <njun-hao@student.42kl.edu.m      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 19:48:19 by njun-hao          #+#    #+#             */
-/*   Updated: 2026/11/25 14:34:59 by njun-hao         ###   ########.fr       */
+/*   Updated: 2026/11/25 20:41:27 by njun-hao         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,7 +35,28 @@ size_t	ft_strlcat(char *dst, const char *src, size_t size)
 	}
 	return (dlen + ft_strlcpy(dst + dlen, src, size));
 }
+/*
+#include <bsd/string.h>
+#include <stdio.h>
+int	main(void)
+{
+	char	*str1 = calloc(sizeof(char), 100);
+	char	*str2 = calloc(sizeof(char), 100);
+	char	alphabet[] = "ABCDEFGHIJKLMNOPQRSTUV"; 
 
+	for (int i = -3; i < 13; i++)
+	{
+		strcpy(str1, "Hello");
+		strcpy(str2, "Hello");
+		printf("   cat %d returns %zu\t", i,
+			strlcat(str1, alphabet, i));
+		printf("%s\n", str1);
+		printf("ft_cat %d returns %zu\t", i,
+			ft_strlcat(str2, alphabet, i));
+		printf("%s\n---\n", str2);
+	}
+}
+*/
 /*
 #include <bsd/string.h>
 

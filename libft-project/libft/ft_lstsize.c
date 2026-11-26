@@ -1,38 +1,38 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   main.c                                             :+:      :+:    :+:   */
+/*   ft_lstsize.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: njun-hao <njun-hao@student.42kl.edu.m      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/19 21:07:33 by njun-hao          #+#    #+#             */
-/*   Updated: 2026/11/19 21:26:37 by njun-hao         ###   ########.fr       */
+/*   Created: 2026/11/25 22:24:11 by njun-hao          #+#    #+#             */
+/*   Updated: 2026/11/25 22:36:29 by njun-hao         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "headers.h"
-#include <stdio.h>
-#include <ctype.h>
+#include "libft.h"
 
-void	test_is_alpha()
+unsigned int	ft_lstsize(t_list *lst)
 {
-	int	test_cases[] = {'a', 'b', 0, 7, 'Z'};
-	int	len;
-	int	n;
+	unsigned int	n;
 
 	n = 0;
-	len = 5;
-	printf("--- ft_isalpha ---\n");
-	while (n < len)
+	while (lst)
 	{
-		printf("Input d: %d c: %c\n", test_cases[n], test_cases[n]);
-		printf("libc: %d\nuser: %d\n",  isalpha(test_cases[n]), ft_isalpha(test_cases[n]));
+		lst = lst->next;
 		n++;
 	}
+	return (n);
 }
-
+/*
 int	main(void)
 {
-	test_is_alpha();
-	return (0);
+	t_list	*head;
+
+	head = 0;
+	//ft_lstadd_front(&head, ft_lstnew("h"));
+	//ft_lstadd_front(&head, ft_lstnew("x"));
+	//ft_lstadd_front(&head, ft_lstnew("z"));
+	printf("size = %d\n", ft_lstsize(head));
 }
+*/
