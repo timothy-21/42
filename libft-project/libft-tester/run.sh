@@ -1,5 +1,7 @@
-make -C ../libft
-cc -Wall -Wextra -Werror -I../libft main.c ../libft/libft.a
-make -C ../libft fclean
-./a.out
-rm -rf ./a.out
+make -C ../libft/
+cp ../libft/libft.a .
+#make -C ../libft/ fclean
+#cc -Wall -Wextra -Werror -Iinclude *.c libft.a -lbsd -o libft-tester -fsanitize=address;
+
+cc -Wall -Wextra -Werror -Iinclude *.c libft.a -lbsd -o libft-tester;
+./libft-tester

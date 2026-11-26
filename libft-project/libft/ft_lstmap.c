@@ -6,7 +6,7 @@
 /*   By: njun-hao <njun-hao@student.42kl.edu.m      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/25 23:09:36 by njun-hao          #+#    #+#             */
-/*   Updated: 2026/11/25 23:27:32 by njun-hao         ###   ########.fr       */
+/*   Updated: 2026/11/26 18:10:52 by njun-hao         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,34 +15,32 @@
 /*
 	Iterates through lst
 
-	applies the function 'f' to node->content
-	creates a new list from f(node->content)
-	'del' function is used to delete content if needed
+	Returns a new list
+	\	That filled with f(content)
 
-	algorithm
-
-	prev_content
-	curr
-
-	curr->content = f(curr->content);
-	del(prev_content);
+	Old list is kept untouched.
+	New list will be free'ed if one of its node fails to be malloc'ed
 */
 t_list	*ft_lstmap(t_list *lst, void *(*f)(void *), void (*del)(void *))
 {
 	t_list	*head;
-	void	*prev;
+	t_list	*new_node;
 
-	head = lst;
+	head = 0;
 	while (lst)
 	{
-		prev = lst->content;
-		lst->content = f(lst->content);
-		if (del)
-			del(prev);
+		new_node = ft_lstnew(f(lst->content));
+		if (!new_node)
+		{
+			ft_lstclear(&head, del);
+			return (0);
+		}
+		ft_lstadd_back(&head, new_node);
 		lst = lst->next;
 	}
 	return (head);
 }
+
 /*
 void	*plus_one(void *s)
 {
@@ -62,19 +60,27 @@ void	*plus_one(void *s)
 
 int	main(void)
 {
-	t_list	*head;
+	t_list	*original;
+	t_list	*new;
 
-	head = 0;
-	ft_lstadd_back(&head, ft_lstnew(ft_strdup("123")));
-	ft_lstadd_back(&head, ft_lstnew(ft_strdup("456")));
-	ft_lstadd_back(&head, ft_lstnew(ft_strdup("789")));
-	ft_lstmap(head, plus_one, free);
-	ft_lstclear(&head, free);
-	while (head)
+	original = 0;
+	new = 0;
+	ft_lstadd_back(&original, ft_lstnew(ft_strdup("123")));
+	ft_lstadd_back(&original, ft_lstnew(ft_strdup("456")));
+	ft_lstadd_back(&original, ft_lstnew(ft_strdup("789")));
+	new = ft_lstmap(original, plus_one, free);
+	//	ft_lstclear(&original, free);
+	//	ft_lstclear(&new, free);
+	while (original)
 	{
-		printf("%p %s %p\n", head, (char *)head->content, head->next);
-		head = head->next;
-	}
-
+		printf("ORI %p %s %p\n", original, (char *)original->content,
+			original->next);
+		original = original->next;
+	};
+	while (new)
+	{
+		printf("NEW %p %s %p\n", new, (char *)new->content, new->next);
+		new = new->next;
+	};
 }
 */
