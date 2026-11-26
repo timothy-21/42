@@ -6,7 +6,7 @@
 /*   By: njun-hao <njun-hao@student.42kl.edu.my>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/25 13:53:26 by njun-hao          #+#    #+#             */
-/*   Updated: 2026/11/25 14:53:05 by njun-hao         ###   ########.fr       */
+/*   Updated: 2026/11/26 23:58:05 by njun-hao         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,13 +43,14 @@ char	*ft_substr(char const *s, unsigned int start, size_t len)
 	ft_strlcpy(substr, (s + start), len + 1);
 	return (substr);
 }
+
 /*
+#include <stdio.h>
 int	main(void)
 {
 	char	*substr;
 
-	substr = ft_substr("", 0, 0);
-	
+	substr = ft_substr(0, 0, 8);
 	printf("%s", substr);
 }
 */
