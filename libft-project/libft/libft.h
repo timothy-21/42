@@ -6,7 +6,7 @@
 /*   By: njun-hao <njun-hao@student.42kl.edu.m      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 21:03:07 by njun-hao          #+#    #+#             */
-/*   Updated: 2026/11/25 22:53:44 by njun-hao         ###   ########.fr       */
+/*   Updated: 2026/11/26 23:22:18 by njun-hao         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,8 +14,6 @@
 # define LIBFT_H
 # include <unistd.h>
 # include <stdlib.h>
-# include <fcntl.h>
-# include <stdio.h>
 
 //	Char
 int				ft_isalpha(int c);
