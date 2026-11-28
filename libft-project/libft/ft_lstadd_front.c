@@ -6,7 +6,7 @@
 /*   By: njun-hao <njun-hao@student.42kl.edu.m      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/25 22:15:08 by njun-hao          #+#    #+#             */
-/*   Updated: 2026/11/25 22:36:41 by njun-hao         ###   ########.fr       */
+/*   Updated: 2026/11/28 18:47:18 by njun-hao         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@
 
 void	ft_lstadd_front(t_list **lst, t_list *new)
 {
-	if (!new)
+	if (!new || !lst)
 		return ;
 	new->next = 0;
 	if (*lst)

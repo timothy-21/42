@@ -6,7 +6,7 @@
 /*   By: njun-hao <njun-hao@student.42kl.edu.m      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/25 19:56:25 by njun-hao          #+#    #+#             */
-/*   Updated: 2026/11/25 22:25:38 by njun-hao         ###   ########.fr       */
+/*   Updated: 2026/11/28 18:46:39 by njun-hao         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,7 +26,6 @@ t_list	*ft_lstnew(void *content)
 /*
 int	main(void)
 {
-	char	s[] = "67";
 	t_list	*head;
 
 	head = ft_lstnew(0);

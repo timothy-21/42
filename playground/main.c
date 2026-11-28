@@ -6,7 +6,7 @@
 /*   By: njun-hao <njun-hao@student.42kl.edu.my>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 15:51:07 by njun-hao          #+#    #+#             */
-/*   Updated: 2026/11/27 21:10:40 by njun-hao         ###   ########.fr       */
+/*   Updated: 2026/11/28 18:26:27 by njun-hao         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,34 @@
 
 /*
 	Why memset(x, y, 4) != memcpy(x, y, 4);
+
+	1 byte is 8 bits
+	how do you get only a bit from a byte?
+
+	
 */
+
+/*
+	
+
+*/
+void	print_bytes_bits(const void *ptr, size_t size)
+{
+	const	unsigned char *b;
+	size_t	index;
+	size_t	shift_by;
+
+	b = ptr;
+	index = size;
+	while (index--)
+	{
+		shift_by = CHAR_BIT;
+		printf("BYTE: %zu, %c %hhu\n", index + 1, b[index], b[index]);
+		while (shift_by--)
+			printf("%d ", (b[index] >> shift_by) & 1);
+		printf("\n");
+	}
+}
 
 void	*ft_memset(void *b, int c, size_t len)
 {
@@ -25,6 +52,7 @@ void	*ft_memset(void *b, int c, size_t len)
 	n = 0;
 	while (n < len)
 	{
+		print_bytes_bits((unsigned char *)&c, 1);
 		((unsigned char *)b)[n] = (unsigned char)c;
 		n++;
 	}
@@ -40,7 +68,7 @@ void	*ft_memcpy(void *dst, const void *src, size_t n)
 	while (x < n)
 	{
 		c = ((unsigned char *)src)[x];
-		printf("copying index %zu %d %hhu %08b\n", x, c, c, c);
+		print_bytes_bits(&c, 1);
 		((unsigned char *)dst)[x] = ((unsigned char *)src)[x];
 		x++;
 	}
@@ -53,8 +81,8 @@ int	main(void)
 	int	y;
   
 	y = 0;
+	ft_memset(&y, x, 4);
+	printf("x = %d  y = %d\n", x, y);
 	ft_memcpy(&y, &x, 4);
-
-
 	printf("x = %d  y = %d\n", x, y);
 }

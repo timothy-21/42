@@ -6,7 +6,7 @@
 /*   By: njun-hao <njun-hao@student.42kl.edu.m      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/20 15:53:21 by njun-hao          #+#    #+#             */
-/*   Updated: 2026/11/25 14:34:40 by njun-hao         ###   ########.fr       */
+/*   Updated: 2026/11/28 18:43:20 by njun-hao         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -95,6 +95,8 @@ char	**ft_split(char const *s, char c)
 	int		words;
 	int		y;
 
+	if (!s)
+		return (0);
 	words = count_words(s, c);
 	arr = malloc(sizeof(*arr) * (words + 1));
 	if (!arr)

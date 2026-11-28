@@ -6,7 +6,7 @@
 /*   By: njun-hao <njun-hao@student.42kl.edu.m      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/25 22:52:59 by njun-hao          #+#    #+#             */
-/*   Updated: 2026/11/25 23:03:34 by njun-hao         ###   ########.fr       */
+/*   Updated: 2026/11/28 18:51:09 by njun-hao         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,6 +30,8 @@ void	ft_lstclear(t_list **lst, void (*del)(void *))
 	t_list	*prev;
 	t_list	*curr;
 
+	if (!lst)
+		return ;
 	curr = *lst;
 	while (curr)
 	{

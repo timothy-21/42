@@ -6,7 +6,7 @@
 /*   By: njun-hao <njun-hao@student.42kl.edu.m      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/25 17:39:13 by njun-hao          #+#    #+#             */
-/*   Updated: 2026/11/25 18:30:03 by njun-hao         ###   ########.fr       */
+/*   Updated: 2026/11/28 18:43:05 by njun-hao         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -81,6 +81,8 @@ char	*ft_strtrim(char const *s1, char const *set)
 	size_t	l;
 	size_t	r;
 
+	if (!s1 || !set)
+		return (0);
 	s1_len = ft_strlen(s1);
 	l = 0;
 	r = 0;

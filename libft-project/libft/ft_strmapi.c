@@ -6,7 +6,7 @@
 /*   By: njun-hao <njun-hao@student.42kl.edu.m      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/25 19:04:37 by njun-hao          #+#    #+#             */
-/*   Updated: 2026/11/25 19:13:35 by njun-hao         ###   ########.fr       */
+/*   Updated: 2026/11/28 18:46:50 by njun-hao         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,6 +24,8 @@ char	*ft_strmapi(char const *s, char (*f)(unsigned int, char))
 	char	*applied;
 	int		index;
 
+	if (!s || !f)
+		return (0);
 	applied = malloc(ft_strlen(s) + 1);
 	if (!applied)
 		return (0);

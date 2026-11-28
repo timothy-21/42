@@ -6,7 +6,7 @@
 /*   By: njun-hao <njun-hao@student.42kl.edu.my>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/25 13:53:26 by njun-hao          #+#    #+#             */
-/*   Updated: 2026/11/26 23:58:05 by njun-hao         ###   ########.fr       */
+/*   Updated: 2026/11/28 18:40:57 by njun-hao         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,6 +32,8 @@ char	*ft_substr(char const *s, unsigned int start, size_t len)
 	char	*substr;
 	size_t	max_substr_len;
 
+	if (!s)
+		return (0);
 	if ((start + 1) > ft_strlen(s))
 		return (0);
 	max_substr_len = ft_strlen(s) - (start + 1);
