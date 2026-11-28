@@ -6,7 +6,7 @@
 /*   By: njun-hao <njun-hao@student.42kl.edu.m      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/25 23:09:36 by njun-hao          #+#    #+#             */
-/*   Updated: 2026/11/26 18:10:52 by njun-hao         ###   ########.fr       */
+/*   Updated: 2026/11/29 00:21:26 by njun-hao         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,6 +27,9 @@ t_list	*ft_lstmap(t_list *lst, void *(*f)(void *), void (*del)(void *))
 	t_list	*new_node;
 
 	head = 0;
+	new_node = 0;
+	if (!f || !del)
+		return (0);
 	while (lst)
 	{
 		new_node = ft_lstnew(f(lst->content));

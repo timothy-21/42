@@ -6,7 +6,7 @@
 /*   By: njun-hao <njun-hao@student.42kl.edu.m      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 19:48:19 by njun-hao          #+#    #+#             */
-/*   Updated: 2026/11/25 20:41:27 by njun-hao         ###   ########.fr       */
+/*   Updated: 2026/11/28 23:18:11 by njun-hao         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -59,20 +59,18 @@ int	main(void)
 */
 /*
 #include <bsd/string.h>
-
+#include <stdio.h>
 void	test_function(size_t (*f)(char *, const char *, size_t))
 {	
-	char	d[10] = "123";
-	char	s[10] = "1234";
+	char	d[] = "abcdefghij";
+	char	s[] = "0123456789";
 	int		r;
 	int		n;
 
-	r = f(d, s, 10);
+	r = f(d, s, 5);
 	printf("r = %d\n", r);
 	n = 0;
-	while (n < 10)
-		printf("%d ", d[n++]);
-	printf("%d", d[n]);
+	printf("%s ", d);
 	printf("\n\n");
 }
 

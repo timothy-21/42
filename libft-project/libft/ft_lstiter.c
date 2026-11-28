@@ -6,7 +6,7 @@
 /*   By: njun-hao <njun-hao@student.42kl.edu.m      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/25 23:04:23 by njun-hao          #+#    #+#             */
-/*   Updated: 2026/11/25 23:09:29 by njun-hao         ###   ########.fr       */
+/*   Updated: 2026/11/29 00:21:02 by njun-hao         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,7 @@
 */
 void	ft_lstiter(t_list *lst, void (*f)(void *))
 {
-	while (lst)
+	while (f && lst)
 	{
 		f(lst->content);
 		lst = lst->next;

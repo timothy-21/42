@@ -6,7 +6,7 @@
 /*   By: njun-hao <njun-hao@student.42kl.edu.m      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/20 15:53:21 by njun-hao          #+#    #+#             */
-/*   Updated: 2026/11/28 18:43:20 by njun-hao         ###   ########.fr       */
+/*   Updated: 2026/11/29 00:11:11 by njun-hao         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,7 +27,7 @@
 
 */
 
-int	count_words(char const *s, char c)
+static int	count_words(char const *s, char c)
 {
 	int	prev_delim;
 	int	words;
@@ -61,7 +61,7 @@ int	count_words(char const *s, char c)
 	Variables
 */
 
-char	*find_word(int index, char const *s, char c)
+static char	*find_word(int index, char const *s, char c)
 {
 	char	*word;
 	int		prev_delim;
@@ -111,7 +111,7 @@ char	**ft_split(char const *s, char c)
 			while (y-- > 0)
 				free(arr[y]);
 			free(arr);
-			break ;
+			return (0);
 		}
 		y++;
 	}
