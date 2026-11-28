@@ -21,7 +21,7 @@ all: $(NAME)
 $(NAME): $(OBJS)
 	ar rcs $@ $?
 
-$(OBJS): %.o: %.c
+$(OBJS): %.o: %.c | libft.h
 	$(CC) $(CFLAGS) -c $? -o $@
 
 clean:
