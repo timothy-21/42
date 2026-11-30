@@ -6,7 +6,7 @@
 /*   By: njun-hao <njun-hao@student.42kl.edu.m      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 23:19:15 by njun-hao          #+#    #+#             */
-/*   Updated: 2026/11/28 19:28:24 by njun-hao         ###   ########.fr       */
+/*   Updated: 2026/11/30 01:01:55 by njun-hao         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,19 +46,104 @@
 	Bonus
 	\	Use only one static variable?
 	\	Manage multiple FDs at the same time.
+
+	{fd(int), offset(size_t)}
+
+	since offset is size_t 
+	max filesize = system's architecture, to get the exact byte use SIZE_MAX
+*/
+#include <stdio.h>
+
+/*
+	Algorithm
+
+	{
+		fd,
+		leftover
+		status 
+		\	0	not used,
+		\	1	in use
+		\	2+	?
+
+		read -1	= error
+		read	= EOF
+	}
+
+	Look for fd in arr if status == 0
 */
 char	*get_next_line(int fd)
 {
+	static t_fd_offset	arr[100];
+	char				buffer[BUFFER_SIZE];
 
+	(void)fd, (void)arr, (void)buffer;
+	return (0);
 }
 
 #include <fcntl.h>
-int	main(int argc, char *argv[])
-{
-	int	fd;
+/*
+	Testing
 
-	if (argc <= 1)
-		return (1);
-	fd = open(argv[1]);
-	get_next_line(fd);
+	Example input ./a.out f dir - f f
+
+	gets one line from each argv
+
+	when reading from stdin, it will stop reading after \n is seen or EOF (ctrl-d)
+	subsequent calls to stdin in will prompt another line.
+*/
+
+int	all_ended(int *ended, int len)
+{
+	while (len--)
+	{
+		if (*ended == 0)
+			return (0);
+		ended++;
+
+	}
+	return (1);	
+}
+
+int	main(int argc, char *argv[])
+{	
+	int		*fds;
+	int		*ended;
+	char	*s;
+
+	printf("BUFFER_SIZE=%d\n", BUFFER_SIZE);
+	printf("SIZEOF STRUCT=%zu\n", sizeof(t_fd_offset));
+
+	fds = malloc(sizeof(int) * (argc - 1));
+	ended = malloc(sizeof(int) * (argc - 1));	
+	argv++;
+	for (int i = 0; i < (argc - 1); i++)
+	{
+		if (argv[i][0] == '-')
+			fds[i] = 0;
+		else
+			fds[i] = open(argv[i], O_RDONLY);
+		ended[i] = 0;
+		if (fds[i] == -1)
+			ended[i] = 1;
+	}
+	while (!all_ended(ended, argc - 1))
+	{
+		for (int i = 0; i < (argc - 1); i++)
+		{
+			if (ended[i])
+			{
+				printf("SKIPPING %s SINCE IT ENDED\n", argv[i]);
+				continue ;
+			}
+			printf("GETTING FROM %s\n", argv[i]);
+			s = get_next_line(fds[i]);
+			printf("%s\n", s);
+			ended[i] = !s;
+			if (s)
+				free(s);
+		}
+	}
+	for (int i = 0; i < (argc - 1); i++)
+		close(fds[i]);
+	return (0);
 }
