@@ -6,7 +6,7 @@
 /*   By: njun-hao <njun-hao@student.42kl.edu.m      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 23:19:15 by njun-hao          #+#    #+#             */
-/*   Updated: 2026/11/30 01:01:55 by njun-hao         ###   ########.fr       */
+/*   Updated: 2026/11/30 16:48:39 by njun-hao         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -69,14 +69,43 @@
 		read	= EOF
 	}
 
-	Look for fd in arr if status == 0
+	Lifecycle of an fd
+	
+	Design choices
+	Once FD reaches EOF?
+		\	Purge it?
+		\	Or keep it
+	
+	First call
+	\	status gets set to 1 (not first call)
+	\	ft_lstadd_back(lstnew())
+
+	\	while (bytes_read > 0)
+			read(fd, buf, BUFFER_SIZE))
+		\	strjoin(leftover, strdup(buf))
+		\
+
+	subsequent calls
+
+
+
+	Once EOF is reached
+
+
 */
 char	*get_next_line(int fd)
 {
-	static t_fd_offset	arr[100];
-	char				buffer[BUFFER_SIZE];
-
-	(void)fd, (void)arr, (void)buffer;
+	static t_list	*list = 0;
+	char			buffer[BUFFER_SIZE + 1];
+	t_list			*node;
+	
+	node = ft_lst_findfd(list, fd);
+	if (!node)
+		node = ft_lstadd_front(&list, ft_lstnew(fd));
+	if (!node)
+		return (0);
+	printf("%s %d\n", __func__, node->fd);
+	(void)fd, (void)buffer;
 	return (0);
 }
 
@@ -111,7 +140,6 @@ int	main(int argc, char *argv[])
 	char	*s;
 
 	printf("BUFFER_SIZE=%d\n", BUFFER_SIZE);
-	printf("SIZEOF STRUCT=%zu\n", sizeof(t_fd_offset));
 
 	fds = malloc(sizeof(int) * (argc - 1));
 	ended = malloc(sizeof(int) * (argc - 1));	
