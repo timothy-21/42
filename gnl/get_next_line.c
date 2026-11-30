@@ -6,7 +6,7 @@
 /*   By: njun-hao <njun-hao@student.42kl.edu.m      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 23:19:15 by njun-hao          #+#    #+#             */
-/*   Updated: 2026/11/30 16:48:39 by njun-hao         ###   ########.fr       */
+/*   Updated: 2026/11/30 22:36:59 by njun-hao         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -54,59 +54,76 @@
 */
 #include <stdio.h>
 
-/*
-	Algorithm
-
+void	disp_list(t_list *lst)
+{
+	while (lst)
 	{
-		fd,
-		leftover
-		status 
-		\	0	not used,
-		\	1	in use
-		\	2+	?
-
-		read -1	= error
-		read	= EOF
+		printf("%s &n=%p fd=%d lo=%s next=%p\n", __func__,
+			lst, lst->fd, lst->leftover, lst->next);
+		lst=lst->next;
 	}
+}
 
-	Lifecycle of an fd
+int	has_newline(char *s)
+{
+	int	index;
+		
+	index = 0;
+	while (s && s[index])
+	{
+		if (s[index] == '\n')
+			return (index);
+		s++;
+	}
+	return (-1);
+}
+
+void	ft_bzero(void *ptr, size_t size)
+{
+	while (size--)
+		((unsigned char *)ptr)[size] = 0;
+}
+
+/*
+	Funtion will only be called if bytes read > 0
+		
+	get the string before the newline
+	if theres no newline just return the entire string.
 	
-	Design choices
-	Once FD reaches EOF?
-		\	Purge it?
-		\	Or keep it
-	
-	First call
-	\	status gets set to 1 (not first call)
-	\	ft_lstadd_back(lstnew())
-
-	\	while (bytes_read > 0)
-			read(fd, buf, BUFFER_SIZE))
-		\	strjoin(leftover, strdup(buf))
-		\
-
-	subsequent calls
-
-
-
-	Once EOF is reached
-
-
 */
+
+char	*extract_line(t_list *node)
+{
+	int			nl_index;
+	char		*line;
+
+	nl_index = has_newline(node->leftover);
+	printf("\n%s %s %d\n", __func__, node->leftover, nl_index);
+	if (nl_index == -1)
+	{
+		line = node->leftover;
+		node->leftover = 0;
+		return (line);
+	}
+	return (0);
+}
+
 char	*get_next_line(int fd)
 {
 	static t_list	*list = 0;
 	char			buffer[BUFFER_SIZE + 1];
 	t_list			*node;
-	
-	node = ft_lst_findfd(list, fd);
-	if (!node)
-		node = ft_lstadd_front(&list, ft_lstnew(fd));
+
+	if (read(fd, 0, 0) == -1)
+		return (0);
+	node = ft_lst_findfd(&list, fd);
 	if (!node)
 		return (0);
-	printf("%s %d\n", __func__, node->fd);
-	(void)fd, (void)buffer;
-	return (0);
+	while (read(fd, buffer, BUFFER_SIZE) == BUFFER_SIZE)
+	{
+	}
+	printf("\n%s %s", __func__, node->leftover);
+	return (next_line);
 }
 
 #include <fcntl.h>
@@ -128,7 +145,6 @@ int	all_ended(int *ended, int len)
 		if (*ended == 0)
 			return (0);
 		ended++;
-
 	}
 	return (1);	
 }
@@ -139,8 +155,7 @@ int	main(int argc, char *argv[])
 	int		*ended;
 	char	*s;
 
-	printf("BUFFER_SIZE=%d\n", BUFFER_SIZE);
-
+	printf("BUFFER_SIZE=%d\n\n", BUFFER_SIZE);
 	fds = malloc(sizeof(int) * (argc - 1));
 	ended = malloc(sizeof(int) * (argc - 1));	
 	argv++;
@@ -158,6 +173,7 @@ int	main(int argc, char *argv[])
 	{
 		for (int i = 0; i < (argc - 1); i++)
 		{
+			printf("\n\n");
 			if (ended[i])
 			{
 				printf("SKIPPING %s SINCE IT ENDED\n", argv[i]);
@@ -165,7 +181,8 @@ int	main(int argc, char *argv[])
 			}
 			printf("GETTING FROM %s\n", argv[i]);
 			s = get_next_line(fds[i]);
-			printf("%s\n", s);
+
+			printf("GNL RETURNED STRING BELOW\n%s\n", s);
 			ended[i] = !s;
 			if (s)
 				free(s);
@@ -173,5 +190,7 @@ int	main(int argc, char *argv[])
 	}
 	for (int i = 0; i < (argc - 1); i++)
 		close(fds[i]);
+	free(fds);
+	free(ended);
 	return (0);
 }
