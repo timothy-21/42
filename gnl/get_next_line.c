@@ -6,7 +6,7 @@
 /*   By: njun-hao <njun-hao@student.42kl.edu.m      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 23:19:15 by njun-hao          #+#    #+#             */
-/*   Updated: 2026/12/01 04:23:21 by njun-hao         ###   ########.fr       */
+/*   Updated: 2026/12/01 18:03:18 by njun-hao         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -124,6 +124,34 @@ void	*ft_memdup(void *area, size_t size)
 }
 
 /*
+	n = 0;
+	line = 0;
+	while (n < (state->size) && state->remains[n] != '\n')
+		n++;
+	if (state->remains && (n == state->size))
+	{
+		line = ft_memdup(state->remains, n + 1);
+		free(state->remains);
+		state->remains = 0;
+		state->size = 0;
+	}
+	else if (state->remains && state->remains[n] == '\n')
+	{
+		temp = state->remains;
+		line = ft_memdup(state->remains, n + 1 + 1);
+		if (!line)
+			return (0);
+		state->remains = ft_memdup((state->remains + n + 1), state->size - n);
+		if (!state->remains)
+		{
+			free(line);
+			return (0);
+		}
+		free(temp);
+		state->size = state->size - n - 1;
+	}
+*/
+/*
 	Extraction
 	
 	{
@@ -169,36 +197,25 @@ char	*extract_line(t_state *state)
 {
 	char	*line;
 	char	*temp;
-	size_t	n;
-	
-	/*
-	n = 0;
+	char	*p;
+
 	line = 0;
-	while (n < (state->size) && state->remains[n] != '\n')
-		n++;
-	if (state->remains && (n == state->size))
+	if (state->size == 0)
+		return (0);
+	p = find_nl(state->remains, state->size);
+	if (!p)
 	{
-		line = ft_memdup(state->remains, n + 1);
+		line = ft_memdup(state->remains, state->size + 1);
 		free(state->remains);
 		state->remains = 0;
 		state->size = 0;
+		return (line);
 	}
-	else if (state->remains && state->remains[n] == '\n')
-	{
-		temp = state->remains;
-		line = ft_memdup(state->remains, n + 1 + 1);
-		if (!line)
-			return (0);
-		state->remains = ft_memdup((state->remains + n + 1), state->size - n);
-		if (!state->remains)
-		{
-			free(line);
-			return (0);
-		}
-		free(temp);
-		state->size = state->size - n - 1;
-	}
-	*/
+	line = ft_memdup(state->remains, (p - state->remains + 1) + 1);
+	temp = state->remains;
+	state->size = state->size - (p - state->remains + 1);
+	state->remains = ft_memdup(p + 1, state->size + 1);
+	free(temp);
 	return (line);
 }
 
@@ -258,6 +275,7 @@ char	*get_next_line(int fd)
 		it will stop reading after \n is seen or EOF (ctrl-d)
 		subsequent calls to stdin in will prompt another line.
 */
+/*
 #include <fcntl.h>
 
 int	all_ended(int *ended, int len)
@@ -317,3 +335,4 @@ int	main(int argc, char *argv[])
 	free(ended);
 	return (0);
 }
+*/
