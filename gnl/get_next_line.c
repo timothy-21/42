@@ -6,7 +6,7 @@
 /*   By: njun-hao <njun-hao@student.42kl.edu.m      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 23:19:15 by njun-hao          #+#    #+#             */
-/*   Updated: 2026/12/01 18:03:18 by njun-hao         ###   ########.fr       */
+/*   Updated: 2026/12/01 18:11:30 by njun-hao         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,12 +42,9 @@
 	\	lseek()
 	\	global variables
 
-
 	Bonus
 	\	Use only one static variable?
 	\	Manage multiple FDs at the same time.
-
-	{fd(int), offset(size_t)}
 
 	since offset is size_t 
 	max filesize = system's architecture, to get the exact byte use SIZE_MAX
@@ -152,45 +149,7 @@ void	*ft_memdup(void *area, size_t size)
 	}
 */
 /*
-	Extraction
-	
-	{
-		remains;
-		size;
-	}
 
-	Once EOF reached (no newline to be found in [size])
-		\	remains = 0, size = 0;
-	since subsequent reads(fd) would just break
-	and to prepare the FD for the next file;
-
-	char	*extract_line(t_state *state);
-	
-	In the event that newline is found before size
-		\	create a copy of remains up until the index of the newline (inclusve)
-			\	null terminates after the newline
-		\	(newline index + 1) == size
-			\	free(state->remains)
-			\	state->remains = 0;
-			\	state->size = 0;
-		\	create a copy of remains starting from the index of the newline + 1;
-
-	a	b	'\n'	c	d
-
-	0	1	2		3	4
- 
-	size = 1;
-
-	'a'
-
-	0
-	
-	The initial read will not stop until its EOF || newline
-	if (no newline == EOF)
-		line = ft_memdup(state->remains,  size + 1);
-	else if (newline == not EOF)
-
-	return (line);
 */
 
 char	*extract_line(t_state *state)
