@@ -23,10 +23,10 @@ Compiling
 ```
 cc -Wall -Wextra -Werror -I[parent directory of get_next_line.h] get_next_line.c get_next_line_utils.c main.c
 ```
-
-###	Resources
--	google
--	man
+Compiling (with BUFFER_SIZE)
+```
+cc -Wall -Wextra -Werror -I[parent directory of get_next_line.h] -D BUFFER_SIZE=67 get_next_line.c get_next_line_utils.c main.c
+```
 
 ###	Correct Behaviour & Example Usage
 
@@ -37,14 +37,14 @@ Line2
 Line3
 Line4
 ```
-
-When calling get_next_line on File1\
-It should return\
-"Line1\n" first call\
-"Line2\n" second\
-"Line3\n" third\
+```
+When calling get_next_line on File1
+It should return
+"Line1\n" first call
+"Line2\n" second
+"Line3\n" third
 "Line4" fourth
-
+```
 When reading from STDIN, it should return a line after '\n' is pressed or CTRL+D (sending an EOF)
 
 ###	Abstract Explanation of the Algorithm
@@ -112,3 +112,7 @@ It should return
 "\0\0\n"
 "\n"
 ```
+
+###	Resources
+-	google
+-	man

@@ -6,7 +6,7 @@
 /*   By: njun-hao <njun-hao@student.42kl.edu.m      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 23:19:15 by njun-hao          #+#    #+#             */
-/*   Updated: 2026/12/01 18:11:30 by njun-hao         ###   ########.fr       */
+/*   Updated: 2026/12/01 21:32:28 by njun-hao         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -62,16 +62,6 @@ char	*find_nl(char *p, size_t size)
 	return (0);
 }
 
-/*
-	void	*ft_memjoin(void *a1, void *a2, size_t a1_size, size_t a2_size)
-
-	joins bytes in memory area a1 & s2
-
-	returns
-	\	joined bytes of a1 & s2
-	\	null if allocation fails
-*/
-
 void	*ft_memjoin(void *a1, void *a2, size_t a1_size, size_t a2_size)
 {
 	unsigned char	*joined;
@@ -89,20 +79,18 @@ void	*ft_memjoin(void *a1, void *a2, size_t a1_size, size_t a2_size)
 }
 
 /*
-	void	*ft_memdup(void *area, size_t size)
+	ft_memdup
 
-	malloc(size)
-	copies up to size - 1 bytes from area to newly allocated memory
-	initializes the last byte in newly allocated memory to null
+   	area	= abc	
+	size	= 2
 
-	ft_memdup(s>ab, (s>size) + 1);
+	a	b	c
+	0	1	2
 
-	a	b	'\n'	'\0'
+	returns ("a\0");
 
-	0	1	2		3
-
-	size = 4
-	new[--4] = new[3] = '\0';
+	size = 1
+	return ("");
 */
 
 void	*ft_memdup(void *area, size_t size)
@@ -121,35 +109,17 @@ void	*ft_memdup(void *area, size_t size)
 }
 
 /*
-	n = 0;
-	line = 0;
-	while (n < (state->size) && state->remains[n] != '\n')
-		n++;
-	if (state->remains && (n == state->size))
-	{
-		line = ft_memdup(state->remains, n + 1);
-		free(state->remains);
-		state->remains = 0;
-		state->size = 0;
-	}
-	else if (state->remains && state->remains[n] == '\n')
-	{
-		temp = state->remains;
-		line = ft_memdup(state->remains, n + 1 + 1);
-		if (!line)
-			return (0);
-		state->remains = ft_memdup((state->remains + n + 1), state->size - n);
-		if (!state->remains)
-		{
-			free(line);
-			return (0);
-		}
-		free(temp);
-		state->size = state->size - n - 1;
-	}
-*/
-/*
-
+	extract_line
+	\	size == 0
+		\	return NULL
+	\	p = find_nl
+		\	if !p (nl not found)
+			\	return (ft_memdup(remains, state->size + 1)) [ +1 for null term ]
+	Extract up to '\n'
+ 	\	line = ft_memdup(state->remains,
+			(p - state->remains + 1['\n']) +1['\0']);
+	Removes the extracted part from remains
+	\	remains = ft_memdup(p + 1, state->size + 1);
 */
 
 char	*extract_line(t_state *state)
@@ -177,24 +147,6 @@ char	*extract_line(t_state *state)
 	free(temp);
 	return (line);
 }
-
-/*
-	Algorithm
-
-	Rules
-	\	Do not rely on string functions, '\0' is a trap.
-	\	Rely on size_read returned from read();
-	
-	Checks
-	\	Check if readable
-		\	not readable? return NULL
-	
-	//	while not EOF, if an error happens here its gg.
-	while (read(fd, buffer, BUFFER_SIZE) == BUFFER_SIZE)
-	{
-		ft_memjoin(list[fd].remains, buffer, list[fd].size, bytes_read);
-	}
-*/
 
 char	*get_next_line(int fd)
 {
