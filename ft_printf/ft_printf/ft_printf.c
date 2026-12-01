@@ -6,11 +6,10 @@
 /*   By: njun-hao <njun-hao@student.42kl.edu.m      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 21:38:29 by njun-hao          #+#    #+#             */
-/*   Updated: 2026/12/01 23:14:40 by njun-hao         ###   ########.fr       */
+/*   Updated: 2026/12/02 03:17:17 by njun-hao         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "libft.h"
 #include "ft_printf.h"
 
 /*
@@ -35,9 +34,51 @@
 	\	Manage all the following flags "# +"
 
 	They key to a successful ft_printf is well-structured and extensible code.
+*/
+
+/*
+	printf
+
+	\	Format of the format string
+		\	The format string is a character string
+		\	beginning and ending in its initial shift state, if any.
+		\	The format string is composed of zero or more directives:
+			\	ordinary characters (not %), are copied unchanged to the output stream;
+			\	and conversion specifications, each of which results fetching zero
+				or more subsequent arguments
+			\	each conversion specifications is introduced by the character %,
+				and ends with a conversion specifier
+				\	In between there may be (in this order) zero or more flags,
+					\	minimum field width (optional)
+					\	precision (optional)
+					\	length modifier (optional)
+		\	The overall of the syntax of a conversion specification is
+			\	%[argument$][flags][width][.precision][length modifier]conversion
+		\	The arguments must correspond properly (after type promotion)
+			with the conversion specifier
+		\	by default, the arguments are used in the order given
+			where each '*' and each conversion specifier asks for the next argument
+			(and it is an error if insufficiently many arguments are given)
+		\	One can also specify explicitly which argument is taken, at each place
+			where an argument is required
+			\	by writing "%m$" instead of '%' and "*m$" instead of '*'
+				where m denotes the position in the argument list
+				\	indexed starting from 1
 
 */
-int	ft_printf(const char *s, ...)
+int	ft_printf(const char *format, ...)
 {
+	(void)format;
+	return (0);
+}
 
+#include <stdio.h>
+int	main(void)
+{
+	int	w = -4;
+	int	n = 8;
+
+	printf("|%*d|", w, n);
+	printf("\n----\n");
+	printf("|%2$*1$d|", w, n);
 }
