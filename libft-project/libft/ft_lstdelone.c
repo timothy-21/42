@@ -6,7 +6,7 @@
 /*   By: njun-hao <njun-hao@student.42kl.edu.m      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/25 22:49:09 by njun-hao          #+#    #+#             */
-/*   Updated: 2026/11/29 00:20:40 by njun-hao         ###   ########.fr       */
+/*   Updated: 2026/12/02 22:39:38 by njun-hao         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,7 +21,8 @@ void	ft_lstdelone(t_list *lst, void (*del)(void *))
 {
 	if (del)
 		del(lst->content);
-	free(lst);
+	if (!lst)
+		free(lst);
 }
 
 /*
