@@ -6,7 +6,7 @@
 /*   By: njun-hao <njun-hao@student.42kl.edu.m      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 21:38:29 by njun-hao          #+#    #+#             */
-/*   Updated: 2026/12/02 22:36:44 by njun-hao         ###   ########.fr       */
+/*   Updated: 2026/12/02 22:44:04 by njun-hao         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -68,8 +68,14 @@
 
 /*
 	1.	Count number of arguments by reading format
-		1.	if the current character is a '%' and the previous one it not
-		2.	args++;
+		\	if the current character is a '%' and the previous one it not
+			\	args_count++;
+	2.	while (*format)
+		\	if the current character is a '%' and the previous one it not
+			\	extract entire conversion
+			\	va_args(args, int);
+			\	display converted output
+		\	format++
 */
 
 int	ft_printf(const char *format, ...)
