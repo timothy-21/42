@@ -6,7 +6,7 @@
 /*   By: njun-hao <njun-hao@student.42kl.edu.m      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 15:49:52 by njun-hao          #+#    #+#             */
-/*   Updated: 2026/11/25 14:35:05 by njun-hao         ###   ########.fr       */
+/*   Updated: 2026/12/02 21:48:41 by njun-hao         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,7 +37,7 @@ size_t	ft_strlcpy(char *dst, const char *src, size_t size)
 		*dst++ = *src++;
 		size--;
 	}
-	if (size == 1)
+	if (size >= 1)
 		*dst = '\0';
 	return (l);
 }

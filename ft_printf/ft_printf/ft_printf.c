@@ -6,7 +6,7 @@
 /*   By: njun-hao <njun-hao@student.42kl.edu.m      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 21:38:29 by njun-hao          #+#    #+#             */
-/*   Updated: 2026/12/02 03:17:17 by njun-hao         ###   ########.fr       */
+/*   Updated: 2026/12/02 19:33:05 by njun-hao         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -64,7 +64,6 @@
 			\	by writing "%m$" instead of '%' and "*m$" instead of '*'
 				where m denotes the position in the argument list
 				\	indexed starting from 1
-
 */
 int	ft_printf(const char *format, ...)
 {
@@ -75,10 +74,5 @@ int	ft_printf(const char *format, ...)
 #include <stdio.h>
 int	main(void)
 {
-	int	w = -4;
-	int	n = 8;
-
-	printf("|%*d|", w, n);
-	printf("\n----\n");
-	printf("|%2$*1$d|", w, n);
+	printf("%s\n", NULL);
 }

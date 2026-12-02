@@ -30,7 +30,7 @@ void	ft_lstclear(t_list **lst, void (*del)(void *))
 	t_list	*prev;
 	t_list	*curr;
 
-	if (!lst || !del)
+	if (!lst)
 		return ;
 	curr = *lst;
 	while (curr)
