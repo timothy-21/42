@@ -6,7 +6,7 @@
 /*   By: njun-hao <njun-hao@student.42kl.edu.m      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 21:38:29 by njun-hao          #+#    #+#             */
-/*   Updated: 2026/12/02 19:33:05 by njun-hao         ###   ########.fr       */
+/*   Updated: 2026/12/02 22:36:44 by njun-hao         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -65,8 +65,17 @@
 				where m denotes the position in the argument list
 				\	indexed starting from 1
 */
+
+/*
+	1.	Count number of arguments by reading format
+		1.	if the current character is a '%' and the previous one it not
+		2.	args++;
+*/
+
 int	ft_printf(const char *format, ...)
 {
+	va_list	ap;
+
 	(void)format;
 	return (0);
 }
@@ -76,3 +85,40 @@ int	main(void)
 {
 	printf("%s\n", NULL);
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
