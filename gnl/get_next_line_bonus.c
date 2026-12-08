@@ -6,11 +6,11 @@
 /*   By: njun-hao <njun-hao@student.42kl.edu.m      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 23:19:15 by njun-hao          #+#    #+#             */
-/*   Updated: 2026/12/01 21:32:45 by njun-hao         ###   ########.fr       */
+/*   Updated: 2026/12/08 22:17:58 by njun-hao         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "get_next_line.h"
+#include "get_next_line_bonus.h"
 
 /*
 	Description
@@ -49,7 +49,9 @@
 	since offset is size_t 
 	max filesize = system's architecture, to get the exact byte use SIZE_MAX
 */
-#include <stdio.h>
+
+void	*free_pointers(void *p1, void *p2, void *p3);
+void	*ft_calloc(size_t nmemb, size_t size);
 
 char	*find_nl(char *p, size_t size)
 {
@@ -68,13 +70,15 @@ void	*ft_memjoin(void *a1, void *a2, size_t a1_size, size_t a2_size)
 
 	if ((a1_size + a2_size) == 0)
 		return (0);
-	joined = malloc(a1_size + a2_size);
+	joined = ft_calloc(1, a1_size + a2_size);
 	if (!joined)
 		return (0);
 	while (a2_size--)
 		joined[a1_size + a2_size] = ((unsigned char *)a2)[a2_size];
 	while (a1_size--)
 		joined[a1_size] = ((unsigned char *)a1)[a1_size];
+	if (a1)
+		free(a1);
 	return (joined);
 }
 
@@ -99,7 +103,7 @@ void	*ft_memdup(void *area, size_t size)
 
 	if (size == 0)
 		return (0);
-	new = malloc(size);
+	new = ft_calloc(1, size);
 	if (!new)
 		return (0);
 	new[--size] = '\0';
@@ -116,10 +120,13 @@ void	*ft_memdup(void *area, size_t size)
 		\	if !p (nl not found)
 			\	return (ft_memdup(remains, state->size + 1)) [ +1 for null term ]
 	Extract up to '\n'
-	\	line = ft_memdup(state->remains,
+ 	\	line = ft_memdup(state->remains,
 			(p - state->remains + 1['\n']) +1['\0']);
 	Removes the extracted part from remains
 	\	remains = ft_memdup(p + 1, state->size + 1);
+
+	if (alloc fails)
+		return (reset_state(state));
 */
 
 char	*extract_line(t_state *state)
@@ -129,7 +136,7 @@ char	*extract_line(t_state *state)
 	char	*p;
 
 	line = 0;
-	if (state->size == 0)
+	if (!state->remains || state->size == 0)
 		return (0);
 	p = find_nl(state->remains, state->size);
 	if (!p)
@@ -151,30 +158,30 @@ char	*extract_line(t_state *state)
 char	*get_next_line(int fd)
 {
 	static t_state	arr[OPEN_MAX];
-	char			buffer[BUFFER_SIZE];
+	char			*buffer;
 	ssize_t			bytes_read;
-	char			*temp;
 
+	buffer = ft_calloc(1, BUFFER_SIZE);
+	if (!buffer)
+		return (0);
 	while (1)
 	{
 		bytes_read = read(fd, buffer, BUFFER_SIZE);
 		if (bytes_read == -1)
-			return (0);
+			return (free_pointers(buffer, arr[fd].remains, 0));
 		if (bytes_read == 0)
 			break ;
-		temp = arr[fd].remains;
 		arr[fd].remains = ft_memjoin(arr[fd].remains, buffer,
 				arr[fd].size, bytes_read);
-		free(temp);
 		if (!arr[fd].remains)
-			return (0);
+			return (free_pointers(buffer, 0, 0));
 		arr[fd].size = arr[fd].size + bytes_read;
 		if (bytes_read < BUFFER_SIZE || find_nl(arr[fd].remains, arr[fd].size))
 			break ;
 	}
+	free(buffer);
 	return (extract_line(&arr[fd]));
 }
-
 /*
 	Tests Below
 
