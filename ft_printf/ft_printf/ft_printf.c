@@ -6,7 +6,7 @@
 /*   By: njun-hao <njun-hao@student.42kl.edu.m      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 21:38:29 by njun-hao          #+#    #+#             */
-/*   Updated: 2026/12/03 23:46:10 by njun-hao         ###   ########.fr       */
+/*   Updated: 2026/12/08 22:53:23 by njun-hao         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,7 +47,19 @@ int	is_conversion(char c)
 {
 	return (c == 'c' || c == 's' || c == 'p'
 		|| c == 'd' || c == 'i' || c == 'u'
-		|| c == 'x' || c == 'X');
+		|| c == 'x' || c == 'X' || c == '%');
+}
+
+int	display_char(unsigned char c)
+{
+	return (write(1, &c, 1));
+}
+
+int	handle_conversion(char c, va_list args)
+{
+	if (c == 'c')
+		return (display_char(va_arg(args, int)));
+	return (0);
 }
 
 int	ft_printf(const char *format, ...)
@@ -63,17 +75,13 @@ int	ft_printf(const char *format, ...)
 	va_start(args, format);
 	while (format[n])
 	{
-		if (format[n] == '%' && (!is_conversion(format[n + 1]) || format[n + 1] != '%'))
-			n++;
-		else if (format[n] == '%')
+		if (format[n] == '%' && is_conversion(format[n + 1]))
 		{
+			printed += handle_conversion(format[n + 1], args);
 			n = n + 2;
 		}
 		else
-		{
-			printed += write(1, &format[n], 1);
-			n++;
-		}
+			printed += write(1, &format[n++], 1);
 	}
 	va_end(args);
 	return (printed);
@@ -106,12 +114,8 @@ int	ft_sum(int count, ...)
 
 int	main(void)
 {
-	// int	printed;
-	// printed = ft_printf("Hello %s %s %z\n");
-
-	ft_sum(3, 1, 2, 3);
-
-	printf("printed = %d %d %d %d %d");
+	printf("ft_printf = %d\n", ft_printf("%c", 200));
+	printf("printf = %d\n", printf("%c", 200));
 }
 
 
