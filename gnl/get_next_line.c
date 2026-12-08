@@ -120,6 +120,9 @@ void	*ft_memdup(void *area, size_t size)
 			(p - state->remains + 1['\n']) +1['\0']);
 	Removes the extracted part from remains
 	\	remains = ft_memdup(p + 1, state->size + 1);
+
+	if (alloc fails)
+		return (reset_state(state));
 */
 
 char	*extract_line(t_state *state)

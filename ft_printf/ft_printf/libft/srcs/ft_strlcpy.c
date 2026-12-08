@@ -37,7 +37,7 @@ size_t	ft_strlcpy(char *dst, const char *src, size_t size)
 		*dst++ = *src++;
 		size--;
 	}
-	if (size == 1)
+	if (size >= 1)
 		*dst = '\0';
 	return (l);
 }
