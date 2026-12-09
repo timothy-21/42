@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   get_next_line.h                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: njun-hao <njun-hao@student.42kl.edu.m      +#+  +:+       +#+        */
+/*   By: njun-hao <njun-hao@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 23:19:40 by njun-hao          #+#    #+#             */
-/*   Updated: 2026/12/01 03:59:29 by njun-hao         ###   ########.fr       */
+/*   Updated: 2026/12/09 19:24:19 by njun-hao         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,7 +29,11 @@ typedef struct s_state
 	size_t		size;
 }	t_state;
 
+//		INTERNALS
+void	*free_pointers(void *p1, void *p2, void *p3);
+void	*ft_calloc(size_t nmemb, size_t size);
+
 //	MAIN
-char			*get_next_line(int fd);
+char	*get_next_line(int fd);
 
 #endif

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   get_next_line.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: njun-hao <njun-hao@student.42kl.edu.m      +#+  +:+       +#+        */
+/*   By: njun-hao <njun-hao@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 23:19:15 by njun-hao          #+#    #+#             */
-/*   Updated: 2026/12/08 22:18:00 by njun-hao         ###   ########.fr       */
+/*   Updated: 2026/12/09 18:59:55 by njun-hao         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,9 +49,6 @@
 	since offset is size_t 
 	max filesize = system's architecture, to get the exact byte use SIZE_MAX
 */
-
-void	*free_pointers(void *p1, void *p2, void *p3);
-void	*ft_calloc(size_t nmemb, size_t size);
 
 char	*find_nl(char *p, size_t size)
 {

@@ -5,17 +5,17 @@
 ###	Description
 The goal of this function is to get the next line from the given file descriptor, a "line" should include the terminating '\n' character, except when the EOF is reached and the file doesn't end with a '\n' character.
 
-###	Instructions
+##	Instructions
 Including the function in your C files
 ```
-(main.c)
+[main.c]
 #include "get_next_line.h"
 
 main()
 {
 	int		fd = open([your file], O_RDONLY);
 	char	*next_line;
-	
+
 	next_line = get_next_line(fd);
 }
 ```
@@ -28,7 +28,7 @@ Compiling (with BUFFER_SIZE)
 cc -Wall -Wextra -Werror -I[parent directory of get_next_line.h] -D BUFFER_SIZE=67 get_next_line.c get_next_line_utils.c main.c
 ```
 
-###	Correct Behaviour & Example Usage
+###	Example Usage
 
 File1
 ```
@@ -47,7 +47,7 @@ It should return
 ```
 When reading from STDIN, it should return a line after '\n' is pressed or CTRL+D (sending an EOF)
 
-###	Abstract Explanation of the Algorithm
+##	Abstract Explanation of the Algorithm
 
 #### User Defined Variables
 BUFFER_SIZE = 1 (DEFAULT)
@@ -82,6 +82,7 @@ It'll also allocate memory during runtime for storing strings\
 size of allocation is depends on the contents of the file
 
 #### Algorithm
+
 ```
 get_next_line(fd)
 	└── loop
@@ -97,7 +98,14 @@ get_next_line(fd)
 				\	break
 	└── return(extract the line from remains)
 ```
-The function might also work for extracting newlines from a binary file
+
+compared to other algorithms this is less efficient since it needs to re-malloc every read, but im too lazy to recode. To prevent having to re-malloc each read, just malloc more at once, and re-malloc when needed.
+
+#### Undefined Behaviours
+
+Whenever the fd changes in between calls
+
+The function MIGHT also work for extracting newlines from a binary file, but its behaviour is undefined.
 ```
 Example contents in a file
 "
