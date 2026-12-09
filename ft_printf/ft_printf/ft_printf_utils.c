@@ -3,9 +3,18 @@
 /*                                                        :::      ::::::::   */
 /*   ft_printf_utils.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: njun-hao <njun-hao@student.42kl.edu.m      +#+  +:+       +#+        */
+/*   By: njun-hao <njun-hao@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 21:38:34 by njun-hao          #+#    #+#             */
-/*   Updated: 2026/12/01 21:47:47 by njun-hao         ###   ########.fr       */
+/*   Updated: 2026/12/09 18:02:46 by njun-hao         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
+
+#include "ft_printf.h"
+
+int	is_conversion(char c)
+{
+	return (c == 'c' || c == 's' || c == 'p'
+		|| c == 'd' || c == 'i' || c == 'u'
+		|| c == 'x' || c == 'X' || c == '%');
+}
