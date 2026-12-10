@@ -6,7 +6,7 @@
 /*   By: njun-hao <njun-hao@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 21:38:29 by njun-hao          #+#    #+#             */
-/*   Updated: 2026/12/09 22:51:14 by njun-hao         ###   ########.fr       */
+/*   Updated: 2026/12/10 21:50:30 by njun-hao         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,69 +46,69 @@
 	Just pass in the address of the argument
 */
 
-int	display_ud(unsigned int ud)
+int	display_ud(int fd, unsigned int ud)
 {
 	int	len;
 
 	len = 1;
 	if (ud / 10)
-		len += display_ud(ud / 10);
-	ft_putchar_fd(ud % 10 + '0', 1);
+		len += display_ud(fd, ud / 10);
+	ft_putchar_fd(ud % 10 + '0', fd);
 	return (len);
 }
 
-int	ft_putud_base(char *base, unsigned int n, size_t baselen)
+int	ft_putud_base(int fd, char *base, unsigned int n, size_t baselen)
 {
 	int	displayed;
 
 	displayed = 1;
 	if (n / baselen)
-		displayed += ft_putud_base(base, n / baselen, baselen);
-	ft_putchar_fd(base[(n % baselen)], 1);
+		displayed += ft_putud_base(fd, base, n / baselen, baselen);
+	ft_putchar_fd(base[(n % baselen)], fd);
 	return (displayed);
 }
 
-int	display_hex(int upper, unsigned int n)
+int	display_hex(int upper, int fd, unsigned int n)
 {
 	int		displayed;
 
 	if (upper)
 	{
-		displayed = ft_putud_base(
+		displayed = ft_putud_base(fd,
 				"0123456789ABCDEF", n, ft_strlen("0123456789abcdef"));
 	}
 	else
 	{
-		displayed = ft_putud_base(
+		displayed = ft_putud_base(fd,
 				"0123456789abcdef", n, ft_strlen("0123456789abcdef"));
 	}
 	return (displayed);
 }
 
-int	handle_conversion(char c, va_list args)
+int	handle_conversion(int fd, char c, va_list args)
 {
 	if (c == 'c')
-		return (display_char(va_arg(args, int)));
+		return (display_char(fd, va_arg(args, int)));
 	else if (c == 's')
-		return (display_str(va_arg(args, char *)));
+		return (display_str(fd, va_arg(args, char *)));
 	else if (c == 'p')
-		return (display_addr(va_arg(args, void *)));
+		return (display_addr(fd, va_arg(args, void *)));
 	else if (c == 'd')
-		return (display_nbr(va_arg(args, int)));
+		return (display_nbr(fd, va_arg(args, int)));
 	else if (c == 'i')
-		return (display_nbr(va_arg(args, int)));
+		return (display_nbr(fd, va_arg(args, int)));
 	else if (c == 'u')
-		return (display_ud(va_arg(args, unsigned int)));
+		return (display_ud(fd, va_arg(args, unsigned int)));
 	else if (c == 'x')
-		return (display_hex(0, va_arg(args, unsigned int)));
+		return (display_hex(0, fd, va_arg(args, unsigned int)));
 	else if (c == 'X')
-		return (display_hex(1, va_arg(args, unsigned int)));
+		return (display_hex(1, fd, va_arg(args, unsigned int)));
 	else if (c == '%')
-		return (write(1, "%", 1));
+		return (write(fd, "%", 1));
 	return (0);
 }
 
-int	ft_printf(const char *format, ...)
+int	ft_fdprintf(int fd, const char *format, ...)
 {
 	va_list	args;
 	int		printed;
@@ -121,11 +121,11 @@ int	ft_printf(const char *format, ...)
 	{
 		if (format[n] == '%' && is_conversion(format[n + 1]))
 		{
-			printed += handle_conversion(format[n + 1], args);
+			printed += handle_conversion(fd, format[n + 1], args);
 			n = n + 2;
 			continue ;
 		}
-		printed += write(1, &format[n++], 1);
+		printed += write(fd, &format[n++], 1);
 	}
 	va_end(args);
 	return (printed);

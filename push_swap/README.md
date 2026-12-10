@@ -12,4 +12,6 @@ Sort stacks
 
 ##	Resources
 
-
+####	AI Usage
+	-	Figuring out how to prevent overflow issues for disorder function
+	-	UTF-8 Unicode characters

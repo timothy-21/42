@@ -6,7 +6,7 @@
 /*   By: njun-hao <njun-hao@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 22:46:56 by njun-hao          #+#    #+#             */
-/*   Updated: 2026/12/10 19:15:49 by njun-hao         ###   ########.fr       */
+/*   Updated: 2026/12/10 21:52:29 by njun-hao         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,22 +55,83 @@
 		\	and only appear when the flag is present
 */
 
+void	display_disorder(t_stack *stack)
+{
+	ft_putstr_fd("[bench] disorder:\t", 2);
+	ft_putnbr_fd(stack->disorder / 100, 2);
+	ft_putstr_fd(".", 2);
+	if ((stack->disorder % 100) < 10)
+	{
+		ft_putstr_fd("0", 2);
+		if (stack->disorder % 100 == 0)
+			ft_putstr_fd("0", 2);
+		else
+			ft_putnbr_fd(stack->disorder % 100, 2);
+	}
+	else
+		ft_putnbr_fd(stack->disorder % 100, 2);
+	ft_putstr_fd("%\n", 2);
+}
+
+void	display_strategy(t_stack *stack)
+{
+	ft_putstr_fd("[bench] strategy:\t", 2);
+	if (stack->strategy == 0 || stack->strategy == 4)
+	{
+		ft_putstr_fd("Adaptive / ", 2);
+		if (stack->disorder < 2000)
+			ft_putstr_fd("O(n\xC2\xB2)", 2);
+		else if (stack->disorder < 5000)
+			ft_putstr_fd("O(n√n)", 2);
+		else
+			ft_putstr_fd("O(n log n)", 2);
+	}
+	else if (stack->strategy == 1)
+		ft_putstr_fd("Simple / O(n\xC2\xB2)", 2);
+	else if (stack->strategy == 2)
+		ft_putstr_fd("Medium / O(n√n)", 2);
+	else if (stack->strategy == 3)
+		ft_putstr_fd("Complex / O(n log n)", 2);
+	ft_putstr_fd("\n", 2);
+}
+
+void	display_ops(t_stack *stack)
+{
+	unsigned int	total_ops;
+
+	total_ops = stack->sa + stack->sb + stack->ss
+		+ stack->pa + stack->pb
+		+ stack->ra + stack->rb + stack->rr
+		+ stack->rra + stack->rrb + stack->rrr;
+	ft_putstr_fd("[bench] total_ops:\t", 2);
+	ft_putnbr_fd(total_ops, 2);
+	ft_putstr_fd("\n", 2);
+}
+
+void	display_bench(t_stack *stack)
+{
+	display_disorder(stack);
+	display_strategy(stack);
+	display_ops(stack);
+}
+
 int	main(int argc, char *argv[])
 {
 	t_stack	*stack;
 
 	stack = create_stack(argc, argv);
-	ft_printf("POST CREATE STACK\n");
-	ft_printf("ARGC = %d\n", argc);
+	ft_fdprintf(1, "POST CREATE STACK\n");
+	ft_fdprintf(1, "ARGC = %d\n", argc);
 	while (argc--)
-		ft_printf("%s\n", argv[argc]);
+		ft_fdprintf(1, "%s\n", argv[argc]);
 	if (!stack)
 	{
-		ft_printf("Stack creation failed\n");
+		ft_fdprintf(1, "Stack creation failed\n");
 		return (0);
 	}
-	ft_printf("NODE = %p\n", lst_find_n(stack->a, 67));
-	ft_printf("\nSTACK %p", stack);
+	ft_fdprintf(1, "NODE = %p\n", lst_find_n(stack->a, 67));
+	ft_fdprintf(1, "\nSTACK %p\n", stack);
+	display_bench(stack);
 	clear_stack(stack);
 	return (0);
 }

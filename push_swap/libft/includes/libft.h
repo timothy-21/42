@@ -6,7 +6,7 @@
 /*   By: njun-hao <njun-hao@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 21:03:07 by njun-hao          #+#    #+#             */
-/*   Updated: 2026/12/09 22:51:01 by njun-hao         ###   ########.fr       */
+/*   Updated: 2026/12/10 21:50:57 by njun-hao         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -63,7 +63,7 @@ void			ft_striteri(char *s, void (*f)(unsigned int, char *));
 void			ft_putchar_fd(char c, int fd);
 void			ft_putstr_fd(char *s, int fd);
 void			ft_putendl_fd(char *s, int fd);
-void			ft_putnbr_fd(int n, int fd);
+void			ft_putnbr_fd(long long n, int fd);
 
 //	LL
 typedef struct s_list
@@ -84,11 +84,11 @@ void			ft_lstiter(t_list *lst, void (*f)(void *));
 unsigned int	ft_lstsize(t_list *lst);
 
 //	PRINTF
-int				display_char(unsigned char c);
-int				display_str(char *s);
-int				display_addr(void *p);
-int				display_nbr(int nbr);
+int				display_char(int fd, unsigned char c);
+int				display_str(int fd, char *s);
+int				display_addr(int fd, void *p);
+int				display_nbr(int fd, int nbr);
 int				is_conversion(char c);
-int				ft_printf(const char *s, ...);
+int				ft_fdprintf(int fd, const char *s, ...);
 
 #endif

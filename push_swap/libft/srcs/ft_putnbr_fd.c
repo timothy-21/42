@@ -6,7 +6,7 @@
 /*   By: njun-hao <njun-hao@student.42kl.edu.m      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/25 19:35:47 by njun-hao          #+#    #+#             */
-/*   Updated: 2026/11/25 19:44:57 by njun-hao         ###   ########.fr       */
+/*   Updated: 2026/12/10 21:35:26 by njun-hao         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,7 @@ static int	ft_abs(int c)
 	return (c);
 }
 
-void	ft_putnbr_fd(int n, int fd)
+void	ft_putnbr_fd(long long n, int fd)
 {
 	if (n < 0)
 		ft_putchar_fd('-', fd);
