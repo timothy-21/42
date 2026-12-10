@@ -6,7 +6,7 @@
 /*   By: njun-hao <njun-hao@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 22:46:56 by njun-hao          #+#    #+#             */
-/*   Updated: 2026/12/10 21:52:29 by njun-hao         ###   ########.fr       */
+/*   Updated: 2026/12/10 21:57:56 by njun-hao         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,42 +57,40 @@
 
 void	display_disorder(t_stack *stack)
 {
-	ft_putstr_fd("[bench] disorder:\t", 2);
-	ft_putnbr_fd(stack->disorder / 100, 2);
-	ft_putstr_fd(".", 2);
+	ft_fdprintf(2, "[bench] disorder:\t%u.", stack->disorder / 100);
 	if ((stack->disorder % 100) < 10)
 	{
-		ft_putstr_fd("0", 2);
+		ft_fdprintf(2, "0");
 		if (stack->disorder % 100 == 0)
-			ft_putstr_fd("0", 2);
+			ft_fdprintf(2, "0");
 		else
-			ft_putnbr_fd(stack->disorder % 100, 2);
+			ft_fdprintf(2, "%u", stack->disorder % 100);
 	}
 	else
-		ft_putnbr_fd(stack->disorder % 100, 2);
-	ft_putstr_fd("%\n", 2);
+		ft_fdprintf(2, "%u", stack->disorder % 100);
+	ft_fdprintf(2, "%\n");
 }
 
 void	display_strategy(t_stack *stack)
 {
-	ft_putstr_fd("[bench] strategy:\t", 2);
+	ft_fdprintf(2, "[bench] strategy:\t");
 	if (stack->strategy == 0 || stack->strategy == 4)
 	{
-		ft_putstr_fd("Adaptive / ", 2);
+		ft_fdprintf(2, "Adaptive / ");
 		if (stack->disorder < 2000)
-			ft_putstr_fd("O(n\xC2\xB2)", 2);
+			ft_fdprintf(2, "O(n\xC2\xB2)");
 		else if (stack->disorder < 5000)
-			ft_putstr_fd("O(n√n)", 2);
+			ft_fdprintf(2, "O(n√n)");
 		else
-			ft_putstr_fd("O(n log n)", 2);
+			ft_fdprintf(2, "O(n log n)");
 	}
 	else if (stack->strategy == 1)
-		ft_putstr_fd("Simple / O(n\xC2\xB2)", 2);
+		ft_fdprintf(2, "Simple / O(n\xC2\xB2)");
 	else if (stack->strategy == 2)
-		ft_putstr_fd("Medium / O(n√n)", 2);
+		ft_fdprintf(2, "Medium / O(n√n)");
 	else if (stack->strategy == 3)
-		ft_putstr_fd("Complex / O(n log n)", 2);
-	ft_putstr_fd("\n", 2);
+		ft_fdprintf(2, "Complex / O(n log n)");
+	ft_fdprintf(2, "\n");
 }
 
 void	display_ops(t_stack *stack)
@@ -103,9 +101,7 @@ void	display_ops(t_stack *stack)
 		+ stack->pa + stack->pb
 		+ stack->ra + stack->rb + stack->rr
 		+ stack->rra + stack->rrb + stack->rrr;
-	ft_putstr_fd("[bench] total_ops:\t", 2);
-	ft_putnbr_fd(total_ops, 2);
-	ft_putstr_fd("\n", 2);
+	ft_fdprintf(2, "[bench] total_ops:\t%u\n", total_ops);
 }
 
 void	display_bench(t_stack *stack)
