@@ -6,7 +6,7 @@
 /*   By: njun-hao <njun-hao@student.42kl.edu.m      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 18:20:53 by njun-hao          #+#    #+#             */
-/*   Updated: 2026/12/10 20:13:40 by njun-hao         ###   ########.fr       */
+/*   Updated: 2026/12/10 20:15:11 by njun-hao         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -60,8 +60,10 @@ t_list	*lst_find_n(t_list *lst, int n)
 		 =	9.22... * 10^18
 	unsigned long long can store this much
 
-	Why * 10000, cause we need 4 digits at least
+	Diving total_pairs and mistakes in half to prevent the number
+	from becoming too large.
 
+	Why * 10000, cause we need 4 digits at least
 	(1 * 10000) / 2 = 5000 = 50.00%
 */
 
