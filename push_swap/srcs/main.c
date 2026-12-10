@@ -6,7 +6,7 @@
 /*   By: njun-hao <njun-hao@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 22:46:56 by njun-hao          #+#    #+#             */
-/*   Updated: 2026/12/10 18:48:37 by njun-hao         ###   ########.fr       */
+/*   Updated: 2026/12/10 19:15:49 by njun-hao         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -64,7 +64,12 @@ int	main(int argc, char *argv[])
 	ft_printf("ARGC = %d\n", argc);
 	while (argc--)
 		ft_printf("%s\n", argv[argc]);
-	printf("NODE = %p\n", lst_find_n(stack->a, 67));
+	if (!stack)
+	{
+		ft_printf("Stack creation failed\n");
+		return (0);
+	}
+	ft_printf("NODE = %p\n", lst_find_n(stack->a, 67));
 	ft_printf("\nSTACK %p", stack);
 	clear_stack(stack);
 	return (0);

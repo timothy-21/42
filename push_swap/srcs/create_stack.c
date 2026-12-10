@@ -6,27 +6,11 @@
 /*   By: njun-hao <njun-hao@student.42kl.edu.m      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 18:19:02 by njun-hao          #+#    #+#             */
-/*   Updated: 2026/12/10 18:47:02 by njun-hao         ###   ########.fr       */
+/*   Updated: 2026/12/10 19:09:56 by njun-hao         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
-
-/*
-	Checks arguments
-	If its valid then create stack
-		\	else return NULL
-
-	algorithm
-	check argument
-		\	--bench --adaptive
-		\	--bench
-		\	--adaptive
-		\	1 2 3 4
-		look for bench
-		look for complexity
-		look for numbers
-*/
 
 static int	get_complexity(char *s)
 {
@@ -44,7 +28,6 @@ static int	get_complexity(char *s)
 /*
 	Input classifications
 
-	Valid
 		Sequence
 		\	--bench	--adaptive	group-ints ints
 		Ints
@@ -56,7 +39,6 @@ static int	get_complexity(char *s)
 		\	ft_atoi()
 			number of digits after ft_atoi
 			must be equal to the number of digits in string
-	Invalid
 */
 
 static long long	ft_atoi_long(char *s)
@@ -99,6 +81,14 @@ static void	*free_split(char **split)
 	return (0);
 }
 
+/*
+	Responsibility of fill_stack()
+	\	convert & verify the string s into a number
+	\	then adds it to the back of stack_a
+	
+	If invalid arguments
+		return (null)
+*/
 static t_stack	*fill_stack(t_stack *stack, char *s)
 {
 	char		**split;
@@ -121,6 +111,7 @@ static t_stack	*fill_stack(t_stack *stack, char *s)
 			return (free_split(split));
 		*new = (int)n;
 		ft_lstadd_back(&stack->a, ft_lstnew(new));
+		stack->size++;
 		iter++;
 	}
 	free_split(split);
@@ -128,19 +119,16 @@ static t_stack	*fill_stack(t_stack *stack, char *s)
 }
 
 /*
-	Checks arguments
-	If its valid then create stack
-		\	else return NULL
-
-	algorithm
-	check argument
-		\	--bench --adaptive
-		\	--bench
-		\	--adaptive
-		\	1 2 3 4
-		look for bench
-		look for complexity
-		look for numbers
+	Responsibility of create_stack
+	\	verifies the inputs
+		\	returns (null) if invalid
+	\	assigns
+		\	stack->a
+		\	stack->size
+		\	stack->bench
+		\	stack->strategy
+		\	stack->disorder
+	\	returns (t_stack);
 */
 
 t_stack	*create_stack(int argc, char **argv)
@@ -164,5 +152,6 @@ t_stack	*create_stack(int argc, char **argv)
 			return (clear_stack(stack));
 		n++;
 	}
+	assign_disorder(stack);
 	return (stack);
 }
