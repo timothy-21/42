@@ -6,7 +6,7 @@
 /*   By: njun-hao <njun-hao@student.42kl.edu.m      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 18:19:02 by njun-hao          #+#    #+#             */
-/*   Updated: 2026/12/10 18:21:48 by njun-hao         ###   ########.fr       */
+/*   Updated: 2026/12/10 18:47:02 by njun-hao         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -100,7 +100,7 @@ static void	*free_split(char **split)
 }
 
 static t_stack	*fill_stack(t_stack *stack, char *s)
-{	
+{
 	char		**split;
 	int			iter;
 	long long	n;
@@ -113,7 +113,8 @@ static t_stack	*fill_stack(t_stack *stack, char *s)
 	while (split[iter])
 	{
 		n = ft_atoi_long(s);
-		if (n < (long long)INT_MIN || n > (long long)INT_MAX)
+		if (n < (long long)INT_MIN || n > (long long)INT_MAX
+			|| lst_find_n(stack->a, (int)n))
 			return (free_split(split));
 		new = malloc(sizeof(int));
 		if (!new)
@@ -125,6 +126,22 @@ static t_stack	*fill_stack(t_stack *stack, char *s)
 	free_split(split);
 	return (stack);
 }
+
+/*
+	Checks arguments
+	If its valid then create stack
+		\	else return NULL
+
+	algorithm
+	check argument
+		\	--bench --adaptive
+		\	--bench
+		\	--adaptive
+		\	1 2 3 4
+		look for bench
+		look for complexity
+		look for numbers
+*/
 
 t_stack	*create_stack(int argc, char **argv)
 {

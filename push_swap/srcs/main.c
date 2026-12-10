@@ -6,7 +6,7 @@
 /*   By: njun-hao <njun-hao@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 22:46:56 by njun-hao          #+#    #+#             */
-/*   Updated: 2026/12/10 18:22:40 by njun-hao         ###   ########.fr       */
+/*   Updated: 2026/12/10 18:48:37 by njun-hao         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,22 +55,6 @@
 		\	and only appear when the flag is present
 */
 
-/*
-	Checks arguments
-	If its valid then create stack
-		\	else return NULL
-
-	algorithm
-	check argument
-		\	--bench --adaptive
-		\	--bench
-		\	--adaptive
-		\	1 2 3 4
-		look for bench
-		look for complexity
-		look for numbers
-*/
-
 int	main(int argc, char *argv[])
 {
 	t_stack	*stack;
@@ -80,6 +64,7 @@ int	main(int argc, char *argv[])
 	ft_printf("ARGC = %d\n", argc);
 	while (argc--)
 		ft_printf("%s\n", argv[argc]);
+	printf("NODE = %p\n", lst_find_n(stack->a, 67));
 	ft_printf("\nSTACK %p", stack);
 	clear_stack(stack);
 	return (0);

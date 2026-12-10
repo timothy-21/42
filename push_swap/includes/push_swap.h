@@ -6,7 +6,7 @@
 /*   By: njun-hao <njun-hao@student.42kl.edu.m      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 22:47:23 by njun-hao          #+#    #+#             */
-/*   Updated: 2026/12/10 18:22:15 by njun-hao         ###   ########.fr       */
+/*   Updated: 2026/12/10 18:46:58 by njun-hao         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,4 +40,5 @@ typedef struct s_stack
 
 t_stack				*create_stack(int argc, char **argv);
 t_stack				*clear_stack(t_stack *stack);
+t_list				*lst_find_n(t_list *lst, int n);
 #endif
