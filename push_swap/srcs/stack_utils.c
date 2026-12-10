@@ -6,7 +6,7 @@
 /*   By: njun-hao <njun-hao@student.42kl.edu.m      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 18:20:53 by njun-hao          #+#    #+#             */
-/*   Updated: 2026/12/10 20:15:11 by njun-hao         ###   ########.fr       */
+/*   Updated: 2026/12/10 21:05:03 by njun-hao         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -67,35 +67,44 @@ t_list	*lst_find_n(t_list *lst, int n)
 	(1 * 10000) / 2 = 5000 = 50.00%
 */
 
-void	assign_disorder(t_stack *stack)
+static void	calculate_mistakes_pairs(
+		t_stack	*stack,
+		unsigned long long *mistakes,
+		unsigned long long *total_pairs)
 {
-	unsigned long long	mistakes;
-	unsigned long long	total_pairs;
-	t_list				*i;
-	t_list				*j;
+	t_list	*i;
+	t_list	*j;
 
-	mistakes = 0;
-	total_pairs = 0;
 	i = stack->a;
+	*mistakes = 0;
+	*total_pairs = 0;
 	while (i)
 	{
 		j = i->next;
 		while (j)
 		{
-			total_pairs++;
-			if (*(int *)i->content > *(int *)j->content)
-				mistakes++;
-			if ((total_pairs > 10000 || mistakes > 10000)
-				&& total_pairs % 2 == 0 && mistakes % 2 == 0)
-			{
-				total_pairs /= 2;
-				mistakes /= 2;
-			}
+			(*total_pairs)++;
+			*mistakes += *(int *)i->content > *(int *)j->content;
 			j = j->next;
 		}
 		i = i->next;
 	}
-	printf("m/t %llu / %llu\n", mistakes, total_pairs);
-	printf("m/t %llu\n", (mistakes * 10000) / total_pairs);
+}
+
+void	assign_disorder(t_stack *stack)
+{
+	unsigned long long	mistakes;
+	unsigned long long	total_pairs;
+
+	mistakes = 0;
+	total_pairs = 0;
+	calculate_mistakes_pairs(stack, &mistakes, &total_pairs);
+	if (total_pairs == 0)
+		return ;
+	while (mistakes > (ULLONG_MAX / 10000))
+	{
+		mistakes /= 10;
+		total_pairs /= 10;
+	}
 	stack->disorder = (mistakes * 10000) / total_pairs;
 }
