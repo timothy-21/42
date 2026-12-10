@@ -6,6 +6,9 @@ CC := cc
 CFLAGS := -Wall -Wextra -Werror -I./includes -I./libft/includes
 .PHONY: all clean fclean re
 
+debug: $(OBJS) $(LIBFT)
+	$(CC) $(CFLAGS) -O1 -g -fsanitize=address -fno-omit-frame-pointer $^ -o $(NAME)
+
 all: $(NAME)
 
 $(NAME): $(OBJS) $(LIBFT)
@@ -26,3 +29,4 @@ fclean: clean
 	$(MAKE) -C ./libft fclean
 
 re: fclean all
+
