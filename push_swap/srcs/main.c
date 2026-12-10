@@ -6,7 +6,7 @@
 /*   By: njun-hao <njun-hao@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 22:46:56 by njun-hao          #+#    #+#             */
-/*   Updated: 2026/12/10 22:42:25 by njun-hao         ###   ########.fr       */
+/*   Updated: 2026/12/11 01:21:58 by njun-hao         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -94,6 +94,8 @@ int	main(int argc, char *argv[])
 		return (1);
 	}
 	ft_fdprintf(1, "\nSTACK %p\n", stack);
+	display_bench(stack);
+	pb(stack);
 	display_bench(stack);
 	clear_stack(stack);
 	return (0);

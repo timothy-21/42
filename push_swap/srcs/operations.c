@@ -6,12 +6,13 @@
 /*   By: njun-hao <njun-hao@student.42kl.edu.m      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 22:19:59 by njun-hao          #+#    #+#             */
-/*   Updated: 2026/12/10 22:41:39 by njun-hao         ###   ########.fr       */
+/*   Updated: 2026/12/11 01:21:21 by njun-hao         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
+//	swap a
 void	sa(t_stack *stack)
 {
 	t_list	*l;
@@ -27,6 +28,8 @@ void	sa(t_stack *stack)
 	r->content = temp;
 	stack->sa++;
 }
+
+//	swap b
 void	sb(t_stack *stack)
 {
 	t_list	*l;
@@ -43,6 +46,7 @@ void	sb(t_stack *stack)
 	stack->sb++;
 }
 
+//	swap ab
 void	ss(t_stack *stack)
 {
 	sa(stack);
@@ -51,14 +55,21 @@ void	ss(t_stack *stack)
 	stack->sb--;
 	stack->ss++;
 }
-/*
+
+//	take first element of b and put it at the top of a
 void	pa(t_stack *stack)
 {
-
+	if (!stack->b)
+		return ;
+	ft_lstadd_front(&stack->a, stack->b);
+	stack->b = (stack->b)->next;
 }
 
+//	take first element of a and put it at the top of b
 void	pb(t_stack *stack)
 {
-
+	if (!stack->a)
+		return ;
+	ft_lstadd_front(&stack->b, stack->a);
+	stack->a = (stack->a)->next;
 }
-*/

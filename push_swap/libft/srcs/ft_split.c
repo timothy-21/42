@@ -6,7 +6,7 @@
 /*   By: njun-hao <njun-hao@student.42kl.edu.m      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/20 15:53:21 by njun-hao          #+#    #+#             */
-/*   Updated: 2026/12/09 22:45:40 by njun-hao         ###   ########.fr       */
+/*   Updated: 2026/12/11 01:37:18 by njun-hao         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -69,7 +69,7 @@ static char	*find_word(int index, char const *s, char c)
 
 	prev_delim = 1;
 	word_len = 0;
-	while (index > 0 && *s)
+	while (*s && index > 0)
 	{
 		if (prev_delim && *s != c)
 			index--;
@@ -78,7 +78,7 @@ static char	*find_word(int index, char const *s, char c)
 			break ;
 		s++;
 	}
-	while (*s && s[word_len] != c)
+	while (s[word_len] && s[word_len] != c)
 		word_len++;
 	word = malloc(sizeof(char) * (word_len + 1));
 	if (!word)
@@ -98,7 +98,7 @@ char	**ft_split(char const *s, char c)
 	if (!s)
 		return (0);
 	words = count_words(s, c);
-	arr = malloc(sizeof(*arr) * (words + 1));
+	arr = malloc(sizeof(char *) * (words + 1));
 	if (!arr)
 		return (0);
 	arr[words] = 0;
@@ -115,5 +115,6 @@ char	**ft_split(char const *s, char c)
 		}
 		y++;
 	}
+
 	return (arr);
 }
