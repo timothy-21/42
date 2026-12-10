@@ -6,7 +6,7 @@
 /*   By: njun-hao <njun-hao@student.42kl.edu.m      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 18:20:53 by njun-hao          #+#    #+#             */
-/*   Updated: 2026/12/10 20:09:50 by njun-hao         ###   ########.fr       */
+/*   Updated: 2026/12/10 20:13:40 by njun-hao         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -59,6 +59,10 @@ t_list	*lst_find_n(t_list *lst, int n)
 		 =	[(2^32 - 1) * (2^32 - 1 + 1)] / 2
 		 =	9.22... * 10^18
 	unsigned long long can store this much
+
+	Why * 10000, cause we need 4 digits at least
+
+	(1 * 10000) / 2 = 5000 = 50.00%
 */
 
 void	assign_disorder(t_stack *stack)
@@ -80,7 +84,7 @@ void	assign_disorder(t_stack *stack)
 			if (*(int *)i->content > *(int *)j->content)
 				mistakes++;
 			if ((total_pairs > 10000 || mistakes > 10000)
-					&& total_pairs % 2 == 0 && mistakes % 2 == 0)
+				&& total_pairs % 2 == 0 && mistakes % 2 == 0)
 			{
 				total_pairs /= 2;
 				mistakes /= 2;
