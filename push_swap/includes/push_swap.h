@@ -6,7 +6,7 @@
 /*   By: njun-hao <njun-hao@student.42kl.edu.m      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 22:47:23 by njun-hao          #+#    #+#             */
-/*   Updated: 2026/12/10 19:14:26 by njun-hao         ###   ########.fr       */
+/*   Updated: 2026/12/10 22:05:26 by njun-hao         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,4 +47,8 @@ t_stack				*clear_stack(t_stack *stack);
 
 t_list				*lst_find_n(t_list *lst, int n);
 void				assign_disorder(t_stack *stack);
+
+//		bench.c
+void				display_bench(t_stack *stack);
+
 #endif
