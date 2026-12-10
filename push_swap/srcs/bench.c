@@ -6,7 +6,7 @@
 /*   By: njun-hao <njun-hao@student.42kl.edu.m      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 22:04:10 by njun-hao          #+#    #+#             */
-/*   Updated: 2026/12/10 22:04:50 by njun-hao         ###   ########.fr       */
+/*   Updated: 2026/12/11 02:19:45 by njun-hao         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@
 
 static void	display_disorder(t_stack *stack)
 {
-	ft_fdprintf(2, "[bench] disorder:\t%u.", stack->disorder / 100);
+	ft_fdprintf(2, "[bench] disorder:  %u.", stack->disorder / 100);
 	if ((stack->disorder % 100) < 10)
 	{
 		ft_fdprintf(2, "0");
@@ -30,7 +30,7 @@ static void	display_disorder(t_stack *stack)
 
 static void	display_strategy(t_stack *stack)
 {
-	ft_fdprintf(2, "[bench] strategy:\t");
+	ft_fdprintf(2, "[bench] strategy:  ");
 	if (stack->strategy == 0 || stack->strategy == 4)
 	{
 		ft_fdprintf(2, "Adaptive / ");
@@ -58,12 +58,12 @@ static void	display_ops(t_stack *stack)
 		+ stack->pa + stack->pb
 		+ stack->ra + stack->rb + stack->rr
 		+ stack->rra + stack->rrb + stack->rrr;
-	ft_fdprintf(2, "[bench] total_ops:\t%u\n", total_ops);
-	ft_fdprintf(2, "[bench] sa:\t%u\tsb:\t%u\tss:\t%u\tpa:\t%u\tpb:\t%u\n",
-		stack->sa, stack->sb, stack->pa, stack->pb);
-	ft_fdprintf(2, "[bench] ra:\t%u\trb:\t%u\trr:\t%u\t",
+	ft_fdprintf(2, "[bench] total_ops:  %u\n", total_ops);
+	ft_fdprintf(2, "[bench] sa:  %u  sb:  %u  ss:  %u  pa:  %u  pb:  %u\n",
+		stack->sa, stack->sb, stack->ss, stack->pa, stack->pb);
+	ft_fdprintf(2, "[bench] ra:  %u  rb:  %u  rr:  %u  ",
 		stack->ra, stack->rb, stack->rr);
-	ft_fdprintf(2, "rra:\t%u\trrb:\t%u\trrr:\t%u\n",
+	ft_fdprintf(2, "rra:  %u  rrb:  %u  rrr:  %u\n",
 		stack->rra, stack->rrb, stack->rrr);
 }
 

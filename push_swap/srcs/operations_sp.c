@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   operations.c                                       :+:      :+:    :+:   */
+/*   operations_sp.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: njun-hao <njun-hao@student.42kl.edu.m      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 22:19:59 by njun-hao          #+#    #+#             */
-/*   Updated: 2026/12/11 01:21:21 by njun-hao         ###   ########.fr       */
+/*   Updated: 2026/12/11 02:25:29 by njun-hao         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,6 +19,7 @@ void	sa(t_stack *stack)
 	t_list	*r;
 	void	*temp;
 
+	stack->sa++;
 	l = stack->a;
 	if (!l || !(l->next))
 		return ;
@@ -26,7 +27,6 @@ void	sa(t_stack *stack)
 	temp = l->content;
 	l->content = r->content;
 	r->content = temp;
-	stack->sa++;
 }
 
 //	swap b
@@ -36,6 +36,7 @@ void	sb(t_stack *stack)
 	t_list	*r;
 	void	*temp;
 
+	stack->sb++;
 	l = stack->b;
 	if (!l || !(l->next))
 		return ;
@@ -43,7 +44,6 @@ void	sb(t_stack *stack)
 	temp = l->content;
 	l->content = r->content;
 	r->content = temp;
-	stack->sb++;
 }
 
 //	swap ab
@@ -59,17 +59,25 @@ void	ss(t_stack *stack)
 //	take first element of b and put it at the top of a
 void	pa(t_stack *stack)
 {
+	t_list	*next;
+
+	stack->pa++;
 	if (!stack->b)
 		return ;
+	next = (stack->b)->next;
 	ft_lstadd_front(&stack->a, stack->b);
-	stack->b = (stack->b)->next;
+	stack->b = next;
 }
 
 //	take first element of a and put it at the top of b
 void	pb(t_stack *stack)
 {
+	t_list	*next;
+
+	stack->pb++;
 	if (!stack->a)
 		return ;
+	next = (stack->a)->next;
 	ft_lstadd_front(&stack->b, stack->a);
-	stack->a = (stack->a)->next;
+	stack->a = next;
 }

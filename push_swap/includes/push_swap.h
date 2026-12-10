@@ -6,7 +6,7 @@
 /*   By: njun-hao <njun-hao@student.42kl.edu.m      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 22:47:23 by njun-hao          #+#    #+#             */
-/*   Updated: 2026/12/10 22:33:14 by njun-hao         ###   ########.fr       */
+/*   Updated: 2026/12/11 02:34:03 by njun-hao         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,11 +51,18 @@ void				assign_disorder(t_stack *stack);
 //		bench.c
 void				display_bench(t_stack *stack);
 
-//		operations.c
+//		operations
 void				sa(t_stack *stack);
 void				sb(t_stack *stack);
 void				ss(t_stack *stack);
 void				pa(t_stack *stack);
 void				pb(t_stack *stack);
+void				ra(t_stack *stack);
+void				rb(t_stack *stack);
+void				rr(t_stack *stack);
+void				rra(t_stack *stack);
+void				rrb(t_stack *stack);
+void				rrr(t_stack *stack);
+
 
 #endif

@@ -85,24 +85,24 @@ int	display_hex(int upper, int fd, unsigned int n)
 	return (displayed);
 }
 
-int	handle_conversion(int fd, char c, va_list args)
+int	handle_conversion(int fd, char c, va_list *args)
 {
 	if (c == 'c')
-		return (display_char(fd, va_arg(args, int)));
+		return (display_char(fd, va_arg(*args, int)));
 	else if (c == 's')
-		return (display_str(fd, va_arg(args, char *)));
+		return (display_str(fd, va_arg(*args, char *)));
 	else if (c == 'p')
-		return (display_addr(fd, va_arg(args, void *)));
+		return (display_addr(fd, va_arg(*args, void *)));
 	else if (c == 'd')
-		return (display_nbr(fd, va_arg(args, int)));
+		return (display_nbr(fd, va_arg(*args, int)));
 	else if (c == 'i')
-		return (display_nbr(fd, va_arg(args, int)));
+		return (display_nbr(fd, va_arg(*args, int)));
 	else if (c == 'u')
-		return (display_ud(fd, va_arg(args, unsigned int)));
+		return (display_ud(fd, va_arg(*args, unsigned int)));
 	else if (c == 'x')
-		return (display_hex(0, fd, va_arg(args, unsigned int)));
+		return (display_hex(0, fd, va_arg(*args, unsigned int)));
 	else if (c == 'X')
-		return (display_hex(1, fd, va_arg(args, unsigned int)));
+		return (display_hex(1, fd, va_arg(*args, unsigned int)));
 	else if (c == '%')
 		return (write(fd, "%", 1));
 	return (0);
@@ -121,7 +121,7 @@ int	ft_fdprintf(int fd, const char *format, ...)
 	{
 		if (format[n] == '%' && is_conversion(format[n + 1]))
 		{
-			printed += handle_conversion(fd, format[n + 1], args);
+			printed += handle_conversion(fd, format[n + 1], &args);
 			n = n + 2;
 			continue ;
 		}

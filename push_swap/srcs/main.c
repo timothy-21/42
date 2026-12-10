@@ -6,7 +6,7 @@
 /*   By: njun-hao <njun-hao@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 22:46:56 by njun-hao          #+#    #+#             */
-/*   Updated: 2026/12/11 01:21:58 by njun-hao         ###   ########.fr       */
+/*   Updated: 2026/12/11 02:35:33 by njun-hao         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -62,15 +62,16 @@ void	display_stack(t_stack *stack)
 
 	a = stack->a;
 	b = stack->b;
+	ft_fdprintf(1, "\n\n");
 	while (a || b)
 	{
 		if (a)
 		{
-			ft_fdprintf(1, "%d", *(int *)a->content);
+			ft_fdprintf(1, "%d ", *(int *)a->content);
 			a = a->next;
 		}
 		else
-			ft_fdprintf(1, " ");
+			ft_fdprintf(1, "  ");
 		if (b)
 		{
 			ft_fdprintf(1, "%d", *(int *)b->content);
@@ -95,7 +96,19 @@ int	main(int argc, char *argv[])
 	}
 	ft_fdprintf(1, "\nSTACK %p\n", stack);
 	display_bench(stack);
+	
+	display_stack(stack);
 	pb(stack);
+	display_stack(stack);
+	pb(stack);
+	display_stack(stack);
+	rrr(stack);
+	display_stack(stack);
+	rrr(stack);
+	display_stack(stack);
+	rrr(stack);
+	display_stack(stack);
+
 	display_bench(stack);
 	clear_stack(stack);
 	return (0);

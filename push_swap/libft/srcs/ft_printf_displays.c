@@ -20,7 +20,7 @@ int	display_char(int fd, unsigned char c)
 int	display_str(int fd, char *s)
 {
 	if (!s)
-		return (write(1, "(null)", ft_strlen("(null)")));
+		return (write(fd, "(null)", ft_strlen("(null)")));
 	return (write(fd, s, ft_strlen(s)));
 }
 

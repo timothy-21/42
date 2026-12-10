@@ -19,7 +19,7 @@ static int	ft_abs(int c)
 	return (c);
 }
 
-void	ft_putnbr_fd(long long n, int fd)
+void	ft_putnbr_fd(int n, int fd)
 {
 	if (n < 0)
 		ft_putchar_fd('-', fd);
