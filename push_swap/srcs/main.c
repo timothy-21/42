@@ -6,7 +6,7 @@
 /*   By: njun-hao <njun-hao@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 22:46:56 by njun-hao          #+#    #+#             */
-/*   Updated: 2026/12/10 22:05:50 by njun-hao         ###   ########.fr       */
+/*   Updated: 2026/12/10 22:42:25 by njun-hao         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,21 +55,44 @@
 		\	and only appear when the flag is present
 */
 
+void	display_stack(t_stack *stack)
+{
+	t_list	*a;
+	t_list	*b;
+
+	a = stack->a;
+	b = stack->b;
+	while (a || b)
+	{
+		if (a)
+		{
+			ft_fdprintf(1, "%d", *(int *)a->content);
+			a = a->next;
+		}
+		else
+			ft_fdprintf(1, " ");
+		if (b)
+		{
+			ft_fdprintf(1, "%d", *(int *)b->content);
+			b = b->next;
+		}
+		else
+			ft_fdprintf(1, " ");
+		ft_fdprintf(1, "\n");
+	}
+	ft_fdprintf(1, "_ _\na b\n");
+}
+
 int	main(int argc, char *argv[])
 {
 	t_stack	*stack;
 
 	stack = create_stack(argc, argv);
-	ft_fdprintf(1, "POST CREATE STACK\n");
-	ft_fdprintf(1, "ARGC = %d\n", argc);
-	while (argc--)
-		ft_fdprintf(1, "%s\n", argv[argc]);
 	if (!stack)
 	{
-		ft_fdprintf(1, "Stack creation failed\n");
-		return (0);
+		ft_fdprintf(2, "Error\n");
+		return (1);
 	}
-	ft_fdprintf(1, "NODE = %p\n", lst_find_n(stack->a, 67));
 	ft_fdprintf(1, "\nSTACK %p\n", stack);
 	display_bench(stack);
 	clear_stack(stack);
