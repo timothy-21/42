@@ -6,7 +6,7 @@
 /*   By: njun-hao <njun-hao@student.42kl.edu.my>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/11 02:28:23 by njun-hao          #+#    #+#             */
-/*   Updated: 2026/12/11 02:37:38 by njun-hao         ###   ########.fr       */
+/*   Updated: 2026/12/11 15:57:33 by njun-hao         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,6 +31,7 @@ void	rra(t_stack *stack)
 	}
 	second_to_last->next = 0;
 	ft_lstadd_front(&stack->a, last);
+	printf("rra\n");
 }
 
 void	rrb(t_stack *stack)
@@ -50,6 +51,7 @@ void	rrb(t_stack *stack)
 	}
 	second_to_last->next = 0;
 	ft_lstadd_front(&stack->b, last);
+	printf("rrb\n");
 }
 
 void	rrr(t_stack *stack)

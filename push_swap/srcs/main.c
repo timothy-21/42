@@ -6,7 +6,7 @@
 /*   By: njun-hao <njun-hao@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 22:46:56 by njun-hao          #+#    #+#             */
-/*   Updated: 2026/12/11 02:35:33 by njun-hao         ###   ########.fr       */
+/*   Updated: 2026/12/11 21:00:06 by njun-hao         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -98,16 +98,9 @@ int	main(int argc, char *argv[])
 	display_bench(stack);
 	
 	display_stack(stack);
-	pb(stack);
+	simple_sort(stack);	
 	display_stack(stack);
-	pb(stack);
-	display_stack(stack);
-	rrr(stack);
-	display_stack(stack);
-	rrr(stack);
-	display_stack(stack);
-	rrr(stack);
-	display_stack(stack);
+
 
 	display_bench(stack);
 	clear_stack(stack);

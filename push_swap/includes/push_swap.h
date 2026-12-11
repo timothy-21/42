@@ -6,7 +6,7 @@
 /*   By: njun-hao <njun-hao@student.42kl.edu.m      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 22:47:23 by njun-hao          #+#    #+#             */
-/*   Updated: 2026/12/11 02:34:03 by njun-hao         ###   ########.fr       */
+/*   Updated: 2026/12/11 21:04:46 by njun-hao         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -64,5 +64,7 @@ void				rra(t_stack *stack);
 void				rrb(t_stack *stack);
 void				rrr(t_stack *stack);
 
+//		sorts
+t_stack				*simple_sort(t_stack *stack);
 
 #endif
