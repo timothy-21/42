@@ -6,28 +6,11 @@
 /*   By: njun-hao <njun-hao@student.42kl.edu.m      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/11 17:16:00 by njun-hao          #+#    #+#             */
-/*   Updated: 2026/12/11 21:05:39 by njun-hao         ###   ########.fr       */
+/*   Updated: 2026/12/12 17:54:46 by njun-hao         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
-
-/*
-	Find the shortest path to move the smallest number
-	to the top of a
-
-	then pb
-
-	then pa
-*/
-
-/*
-
-	if n1 > n2
-		returns 1
-	else
-		returns 0
-*/
 
 static int	compare_nodes(t_list *n1, t_list *n2)
 {
@@ -48,7 +31,6 @@ static int	compare_nodes(t_list *n1, t_list *n2)
 	index - 0 = rs to top
 	if (index != 0)
 		size - index = rrs to top
-
 */
 
 static void	rotate_top_min(t_stack *stack, unsigned int index,
@@ -99,6 +81,22 @@ static void	move_smallest(t_stack *stack, unsigned int lst_size)
 	if (smallest_index != 0)
 		rotate_top_min(stack, smallest_index, lst_size);
 }
+
+/*
+	Algorithm complexity
+
+	Time
+		For each node
+			move to top of a = n * n;
+		pa = n;
+		pb = n;
+			
+			n^2 + 2n = n^2;
+
+	Space
+		Isn't space same for all algortihms in push_swap
+		since you only have 2 stacks to use
+*/
 
 t_stack	*simple_sort(t_stack *stack)
 {

@@ -6,7 +6,7 @@
 /*   By: njun-hao <njun-hao@student.42kl.edu.m      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 22:19:59 by njun-hao          #+#    #+#             */
-/*   Updated: 2026/12/11 15:56:41 by njun-hao         ###   ########.fr       */
+/*   Updated: 2026/12/12 17:40:32 by njun-hao         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,7 +27,7 @@ void	sa(t_stack *stack)
 	temp = l->content;
 	l->content = r->content;
 	r->content = temp;
-	printf("sa\n");
+	ft_fdprintf(1,"sa\n");
 }
 
 //	swap b
@@ -45,7 +45,7 @@ void	sb(t_stack *stack)
 	temp = l->content;
 	l->content = r->content;
 	r->content = temp;
-	printf("sb\n");
+	ft_fdprintf(1,"sb\n");
 }
 
 //	swap ab
@@ -69,7 +69,7 @@ void	pa(t_stack *stack)
 	next = (stack->b)->next;
 	ft_lstadd_front(&stack->a, stack->b);
 	stack->b = next;
-	printf("pa\n");
+	ft_fdprintf(1,"pa\n");
 }
 
 //	take first element of a and put it at the top of b
@@ -83,5 +83,5 @@ void	pb(t_stack *stack)
 	next = (stack->a)->next;
 	ft_lstadd_front(&stack->b, stack->a);
 	stack->a = next;
-	printf("pb\n");
+	ft_fdprintf(1,"pb\n");
 }
