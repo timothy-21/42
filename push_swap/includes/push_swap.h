@@ -6,7 +6,7 @@
 /*   By: njun-hao <njun-hao@student.42kl.edu.m      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 22:47:23 by njun-hao          #+#    #+#             */
-/*   Updated: 2026/12/11 21:04:46 by njun-hao         ###   ########.fr       */
+/*   Updated: 2026/12/13 17:32:25 by njun-hao         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,12 +39,10 @@ typedef struct s_stack
 }	t_stack;
 
 //		create_stack.c
-
 t_stack				*create_stack(int argc, char **argv);
 t_stack				*clear_stack(t_stack *stack);
 
 //		stack_utils.c
-
 t_list				*lst_find_n(t_list *lst, int n);
 void				assign_disorder(t_stack *stack);
 
@@ -66,5 +64,10 @@ void				rrr(t_stack *stack);
 
 //		sorts
 t_stack				*simple_sort(t_stack *stack);
+t_stack				*medium_sort(t_stack *stack);
+t_stack				*complex_sort(t_stack *stack);
+
+//		helpers
+void				display_stack(t_stack *stack);
 
 #endif
