@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: njun-hao <njun-hao@student.42kl.edu.m      +#+  +:+       +#+        */
+/*   By: njun-hao <njun-hao@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 22:47:23 by njun-hao          #+#    #+#             */
-/*   Updated: 2026/12/13 17:32:25 by njun-hao         ###   ########.fr       */
+/*   Updated: 2026/12/13 17:49:37 by njun-hao         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,15 +52,15 @@ void				display_bench(t_stack *stack);
 //		operations
 void				sa(t_stack *stack);
 void				sb(t_stack *stack);
-void				ss(t_stack *stack);
+// void				ss(t_stack *stack);
 void				pa(t_stack *stack);
 void				pb(t_stack *stack);
 void				ra(t_stack *stack);
 void				rb(t_stack *stack);
-void				rr(t_stack *stack);
+// void				rr(t_stack *stack);
 void				rra(t_stack *stack);
 void				rrb(t_stack *stack);
-void				rrr(t_stack *stack);
+// void				rrr(t_stack *stack);
 
 //		sorts
 t_stack				*simple_sort(t_stack *stack);
@@ -69,5 +69,6 @@ t_stack				*complex_sort(t_stack *stack);
 
 //		helpers
 void				display_stack(t_stack *stack);
+int					sorted(t_list *lst);
 
 #endif

@@ -6,7 +6,7 @@
 /*   By: njun-hao <njun-hao@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 22:19:59 by njun-hao          #+#    #+#             */
-/*   Updated: 2026/12/13 17:34:16 by njun-hao         ###   ########.fr       */
+/*   Updated: 2026/12/13 17:49:14 by njun-hao         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,15 +48,15 @@ void	sb(t_stack *stack)
 	r->content = temp;
 }
 
-//	swap ab
-void	ss(t_stack *stack)
-{
-	sa(stack);
-	sb(stack);
-	stack->sa--;
-	stack->sb--;
-	stack->ss++;
-}
+// //	swap ab
+// void	ss(t_stack *stack)
+// {
+// 	sa(stack);
+// 	sb(stack);
+// 	stack->sa--;
+// 	stack->sb--;
+// 	stack->ss++;
+// }
 
 //	take first element of b and put it at the top of a
 void	pa(t_stack *stack)

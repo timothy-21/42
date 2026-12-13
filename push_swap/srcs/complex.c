@@ -6,7 +6,7 @@
 /*   By: njun-hao <njun-hao@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/13 15:42:45 by njun-hao          #+#    #+#             */
-/*   Updated: 2026/12/13 17:43:29 by njun-hao         ###   ########.fr       */
+/*   Updated: 2026/12/13 17:47:37 by njun-hao         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,17 +28,6 @@
 unsigned int	int_to_uint(int x)
 {
 	return ((unsigned int)x - (unsigned int)INT_MIN);
-}
-
-int	sorted(t_list *lst)
-{
-	while (lst && lst->next)
-	{
-		if (*(int *)lst->content > *(int *)lst->next->content)
-			return (0);
-		lst = lst->next;
-	}
-	return (1);
 }
 
 t_stack	*complex_sort(t_stack *stack)

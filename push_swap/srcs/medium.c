@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   medium.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: njun-hao <njun-hao@student.42kl.edu.m      +#+  +:+       +#+        */
+/*   By: njun-hao <njun-hao@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/11 16:24:52 by njun-hao          #+#    #+#             */
-/*   Updated: 2026/12/13 16:47:30 by njun-hao         ###   ########.fr       */
+/*   Updated: 2026/12/13 18:05:06 by njun-hao         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,6 +39,19 @@
 	14		
 
 	[1234] [5678] [9,10,11,12] [13,14,15,16]
+
+	64 ops max?
+
+	start from the largest chunk
+
+	find numbers belonging to X chunk
+	push them to b
+		when pushing to b
+			while incoming < stack->b top
+				rb;
+			pb
+			last rb count
+			rrb;
 */
 
 t_stack	*medium_sort(t_stack *stack)

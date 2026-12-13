@@ -6,7 +6,7 @@
 /*   By: njun-hao <njun-hao@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/11 02:17:43 by njun-hao          #+#    #+#             */
-/*   Updated: 2026/12/13 17:33:31 by njun-hao         ###   ########.fr       */
+/*   Updated: 2026/12/13 17:49:24 by njun-hao         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,11 +42,11 @@ void	rb(t_stack *stack)
 	ft_lstadd_back(&stack->b, temp);
 }
 
-void	rr(t_stack *stack)
-{
-	ra(stack);
-	rb(stack);
-	stack->ra--;
-	stack->rb--;
-	stack->rr++;
-}
+// void	rr(t_stack *stack)
+// {
+// 	ra(stack);
+// 	rb(stack);
+// 	stack->ra--;
+// 	stack->rb--;
+// 	stack->rr++;
+// }

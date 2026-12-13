@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   helpers.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: njun-hao <njun-hao@student.42kl.edu.m      +#+  +:+       +#+        */
+/*   By: njun-hao <njun-hao@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/13 17:01:55 by njun-hao          #+#    #+#             */
-/*   Updated: 2026/12/13 17:02:06 by njun-hao         ###   ########.fr       */
+/*   Updated: 2026/12/13 17:48:53 by njun-hao         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,4 +39,15 @@ void	display_stack(t_stack *stack)
 		ft_fdprintf(1, "\n");
 	}
 	ft_fdprintf(1, "_ _\na b\n");
+}
+
+int	sorted(t_list *lst)
+{
+	while (lst && lst->next)
+	{
+		if (*(int *)lst->content > *(int *)lst->next->content)
+			return (0);
+		lst = lst->next;
+	}
+	return (1);
 }
