@@ -1,8 +1,8 @@
 class Plant:
     def __init__(self, name: str, height: float, age: int):
-        self.name_: str = name
-        self.height_: float = height
-        self.age_: int = age
+        self.name_ = name
+        self.height_ = height
+        self.age_ = age
 
     def show(self):
         print(f"{self.name_}: {self.height_}cm, {self.age_} days old")

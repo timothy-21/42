@@ -99,7 +99,7 @@ class Plant:
         return (self._age)
 
     def show(self):
-        print(f"{self._name}: {self._height}cm, {self._age} days old")
+        print(f"{self._name}: {self._height:.1f}cm, {self._age} days old")
 
     def grow(self):
         self._height = round(self._height * 1.01, 1)
@@ -112,19 +112,18 @@ class Flower(Plant):
     def __init__(self, name: str, height: float, age: int, color: str):
         super().__init__(name, height, age)
         self._color = color
-        self._asked: bool = False
+        self._bloomed: bool = False
 
     def show(self):
         super().show()
         print(f"Color: {self._color}")
+        if (self._bloomed):
+            print(f"{self._name} is blooming beautifully!")
+        else:
+            print(f"{self._name} has not bloomed yet")
 
     def bloom(self):
-        if self._asked:
-            print("Rose is blooming beautifully!")
-        else:
-            print("Rose has not bloomed yet")
-            print("[asking the rose to bloom]")
-            self._asked = True
+        self._bloomed = True
 
 
 class Tree(Plant):
@@ -135,12 +134,11 @@ class Tree(Plant):
 
     def show(self):
         super().show()
-        print(f"Trunk diameter: {self._trunk_diameter}")
+        print(f"Trunk diameter: {self._trunk_diameter:.1f}")
 
     def produce_shade(self):
-        print("[asking the oak to produce shade]")
-        print(f"Tree Oak now produces a shade of {self._height}cm "
-              f"long and {self._trunk_diameter}cm wide.")
+        print(f"Tree Oak now produces a shade of {self._height:.1f}cm "
+              f"long and {self._trunk_diameter:.1f}cm wide.")
 
 
 class Vegetable(Plant):
@@ -165,18 +163,23 @@ class Vegetable(Plant):
 
 
 if __name__ == "__main__":
+    #   Flower
     print("=== Flower")
     flower = Flower("Rose", 15.0, 10, "red")
     flower.show()
+    print("[asking the rose to bloom]")
     flower.bloom()
-    flower.bloom()
-    print("\n")
-    print("=== Tree")
+    flower.show()
+
+    #   Tree
+    print("\n=== Tree")
     tree = Tree("Oak", 200.0, 365, 5.0)
     tree.show()
+    print("[asking the oak to produce shade]")
     tree.produce_shade()
-    print("\n")
-    print("=== Vegetable")
+
+    #   Vegetable
+    print("\n=== Vegetable")
     vegetable = Vegetable("Tomato", 5.0, 10, "April", 0)
     vegetable.show()
     print("[make tomato grow and age for 20 days]")

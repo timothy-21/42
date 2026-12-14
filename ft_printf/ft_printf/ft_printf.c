@@ -6,7 +6,7 @@
 /*   By: njun-hao <njun-hao@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 21:38:29 by njun-hao          #+#    #+#             */
-/*   Updated: 2026/12/09 18:04:56 by njun-hao         ###   ########.fr       */
+/*   Updated: 2026/12/14 15:07:10 by njun-hao         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -87,24 +87,24 @@ int	display_hex(int upper, unsigned int n)
 	return (displayed);
 }
 
-int	handle_conversion(char c, va_list args)
+int	handle_conversion(char c, va_list *args)
 {
 	if (c == 'c')
-		return (display_char(va_arg(args, int)));
+		return (display_char(va_arg(*args, int)));
 	else if (c == 's')
-		return (display_str(va_arg(args, char *)));
+		return (display_str(va_arg(*args, char *)));
 	else if (c == 'p')
-		return (display_addr(va_arg(args, void *)));
+		return (display_addr(va_arg(*args, void *)));
 	else if (c == 'd')
-		return (display_nbr(va_arg(args, int)));
+		return (display_nbr(va_arg(*args, int)));
 	else if (c == 'i')
-		return (display_nbr(va_arg(args, int)));
+		return (display_nbr(va_arg(*args, int)));
 	else if (c == 'u')
-		return (display_ud(va_arg(args, unsigned int)));
+		return (display_ud(va_arg(*args, unsigned int)));
 	else if (c == 'x')
-		return (display_hex(0, va_arg(args, unsigned int)));
+		return (display_hex(0, va_arg(*args, unsigned int)));
 	else if (c == 'X')
-		return (display_hex(1, va_arg(args, unsigned int)));
+		return (display_hex(1, va_arg(*args, unsigned int)));
 	else if (c == '%')
 		return (write(1, "%", 1));
 	return (0);
@@ -123,7 +123,7 @@ int	ft_printf(const char *format, ...)
 	{
 		if (format[n] == '%' && is_conversion(format[n + 1]))
 		{
-			printed += handle_conversion(format[n + 1], args);
+			printed += handle_conversion(format[n + 1], &args);
 			n = n + 2;
 			continue ;
 		}
@@ -132,7 +132,7 @@ int	ft_printf(const char *format, ...)
 	va_end(args);
 	return (printed);
 }
-/*
+
 int	main(void)
 {
 	char	*s;
@@ -194,4 +194,3 @@ int	main(void)
 	printf("< ft	returned %d\n", ft_printf("%X", 0));
 	return (0);
 }
-*/
