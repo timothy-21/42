@@ -6,7 +6,7 @@
 /*   By: njun-hao <njun-hao@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 22:46:56 by njun-hao          #+#    #+#             */
-/*   Updated: 2026/12/13 17:03:29 by njun-hao         ###   ########.fr       */
+/*   Updated: 2026/12/15 15:48:21 by njun-hao         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -65,14 +65,14 @@ int	main(int argc, char *argv[])
 		ft_fdprintf(2, "Error\n");
 		return (1);
 	}
-	ft_fdprintf(1, "PRE-SORT");
-	display_stack(stack);
+	//ft_fdprintf(1, "PRE-SORT");
+	//display_stack(stack);
 
-	ft_fdprintf(1, "\nOPERATIONS\n");
-	complex_sort(stack);
-	ft_fdprintf(1, "\n");
-	ft_fdprintf(1, "POST-SORT");
-	display_stack(stack);
+	//ft_fdprintf(1, "\nOPERATIONS\n");
+	medium_sort(stack);
+	//ft_fdprintf(1, "\n");
+	//ft_fdprintf(1, "POST-SORT");
+	//display_stack(stack);
 
 
 	display_bench(stack);
