@@ -6,7 +6,7 @@
 /*   By: njun-hao <njun-hao@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 22:47:23 by njun-hao          #+#    #+#             */
-/*   Updated: 2026/12/13 17:49:37 by njun-hao         ###   ########.fr       */
+/*   Updated: 2026/12/15 23:45:28 by njun-hao         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -66,6 +66,7 @@ void				rrb(t_stack *stack);
 t_stack				*simple_sort(t_stack *stack);
 t_stack				*medium_sort(t_stack *stack);
 t_stack				*complex_sort(t_stack *stack);
+t_stack				*adaptive_sort(t_stack *stack);
 
 //		helpers
 void				display_stack(t_stack *stack);

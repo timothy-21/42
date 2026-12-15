@@ -6,7 +6,7 @@
 /*   By: njun-hao <njun-hao@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 22:46:56 by njun-hao          #+#    #+#             */
-/*   Updated: 2026/12/15 15:48:21 by njun-hao         ###   ########.fr       */
+/*   Updated: 2026/12/15 23:55:30 by njun-hao         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,27 +55,38 @@
 		\	and only appear when the flag is present
 */
 
+/*
+	stack->strategy
+   	1 == simple
+	2 == medium
+	3 == complex
+	0 and 4 == adaptive
+*/
 int	main(int argc, char *argv[])
 {
 	t_stack	*stack;
 
+	if (argc == 1)
+		return (1);
 	stack = create_stack(argc, argv);
 	if (!stack)
 	{
 		ft_fdprintf(2, "Error\n");
 		return (1);
 	}
-	//ft_fdprintf(1, "PRE-SORT");
-	//display_stack(stack);
-
-	//ft_fdprintf(1, "\nOPERATIONS\n");
-	medium_sort(stack);
-	//ft_fdprintf(1, "\n");
-	//ft_fdprintf(1, "POST-SORT");
-	//display_stack(stack);
-
-
-	display_bench(stack);
+	if (!sorted(stack->a))
+	{
+		if (stack->strategy == 1)
+			simple_sort(stack);
+		else if (stack->strategy == 2)
+			medium_sort(stack);
+		else if (stack->strategy == 3)
+			complex_sort(stack);
+		else if (stack->strategy == 0 || stack->strategy == 4)
+			adaptive_sort(stack);
+	}
+	if (stack->bench)
+		display_bench(stack);
 	clear_stack(stack);
 	return (0);
 }

@@ -6,7 +6,7 @@
 /*   By: njun-hao <njun-hao@student.42kl.edu.m      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 18:20:53 by njun-hao          #+#    #+#             */
-/*   Updated: 2026/12/10 21:05:03 by njun-hao         ###   ########.fr       */
+/*   Updated: 2026/12/15 23:44:32 by njun-hao         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -69,8 +69,8 @@ t_list	*lst_find_n(t_list *lst, int n)
 
 static void	calculate_mistakes_pairs(
 		t_stack	*stack,
-		unsigned long long *mistakes,
-		unsigned long long *total_pairs)
+		unsigned int *mistakes,
+		unsigned int *total_pairs)
 {
 	t_list	*i;
 	t_list	*j;
@@ -93,15 +93,15 @@ static void	calculate_mistakes_pairs(
 
 void	assign_disorder(t_stack *stack)
 {
-	unsigned long long	mistakes;
-	unsigned long long	total_pairs;
+	unsigned int	mistakes;
+	unsigned int	total_pairs;
 
 	mistakes = 0;
 	total_pairs = 0;
 	calculate_mistakes_pairs(stack, &mistakes, &total_pairs);
 	if (total_pairs == 0)
 		return ;
-	while (mistakes > (ULLONG_MAX / 10000))
+	while (mistakes > (UINT_MAX / 10000))
 	{
 		mistakes /= 10;
 		total_pairs /= 10;
