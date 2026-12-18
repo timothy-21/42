@@ -1,50 +1,27 @@
 import sys
 
-"""
-$> python3 ft_score_analytics.py 1500 2300 1800 2100 1950
-=== Player Score Analytics ===
-Scores processed: [1500, 2300, 1800, 2100, 1950]
-Total players: 5
-Total score: 9650
-Average score: 1930.0
-High score: 2300
-Low score: 1500
-Score range: 800
-
-$> python3 ft_score_analytics.py
-=== Player Score Analytics ===
-No scores provided. Usage: python3 ft_score_analytics.py <score1> <score2> ...
-
-$> python3 ft_score_analytics.py ab ac
-=== Player Score Analytics ===
-Invalid parameter: 'ab'
-Invalid parameter: 'ac'
-No scores provided. Usage: python3 ft_score_analytics.py <score1> <score2> ...
-"""
-
-"""
-len()
-sum()
-max()
-min()
-print()
-sys.argv
-"""
-
-"""
-"""
-
 if __name__ == "__main__":
-    scores:     list[str]   = sys.argv[1:]
-    i:          int         = 0
+    scores:     list[int] = []
+    i:          int = 1
+    score_len:  int = 0
 
     print("=== Player Score Analytics ===")
-    while i < len(scores):
+    while i < len(sys.argv):
         try:
-            print(int(scores[i]))
+            scores += [int(sys.argv[i])]
             i += 1
-        except Exception as error:
-            print(f"Invalid parameter: '{scores[i]}'")
-            del scores[i]
-    print("Max: ", max(scores))
-
+        except Exception:
+            print(f"Invalid parameter: '{sys.argv[i]}'")
+            del sys.argv[i]
+    score_len = len(scores)
+    if score_len == 0:
+        print("No scores provided. Usage:"
+              " python3 ft_score_analytics.py <score1> <score2> ...")
+    if score_len > 0:
+        print(f"Scores processed: {scores}")
+        print(f"Total players: {len(scores)}")
+        print(f"Total score: {sum(scores)}")
+        print(f"Average score: {sum(scores) / score_len}")
+        print(f"High score: {max(scores)}")
+        print(f"Low score: {min(scores)}")
+        print(f"Score range: {max(scores) - min(scores)}")
