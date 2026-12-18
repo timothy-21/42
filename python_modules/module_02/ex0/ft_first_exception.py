@@ -15,5 +15,5 @@ def test_temperature() -> None:
 
 
 if __name__ == "__main__":
-    print("=== Garden Temperature ===")
+    print("=== Garden Temperature ===\n")
     test_temperature()

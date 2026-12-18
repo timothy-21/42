@@ -6,7 +6,7 @@
 /*   By: njun-hao <njun-hao@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 23:19:15 by njun-hao          #+#    #+#             */
-/*   Updated: 2026/12/09 18:59:55 by njun-hao         ###   ########.fr       */
+/*   Updated: 2026/12/16 19:47:08 by njun-hao         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -74,7 +74,7 @@ void	*ft_memjoin(void *a1, void *a2, size_t a1_size, size_t a2_size)
 		joined[a1_size + a2_size] = ((unsigned char *)a2)[a2_size];
 	while (a1_size--)
 		joined[a1_size] = ((unsigned char *)a1)[a1_size];
-	if (a1)
+	if (a1 && a1_size > 0)
 		free(a1);
 	return (joined);
 }
@@ -94,18 +94,24 @@ void	*ft_memjoin(void *a1, void *a2, size_t a1_size, size_t a2_size)
 	return ("");
 */
 
-void	*ft_memdup(void *area, size_t size)
+void	*ft_memdup(void *area, size_t size, int null)
 {
 	unsigned char	*new;
+	size_t			n;
 
-	if (size == 0)
+	if (size == 0 && null == 0)
 		return (0);
-	new = ft_calloc(1, size);
+	new = ft_calloc(1, size + null);
 	if (!new)
 		return (0);
-	new[--size] = '\0';
-	while (size--)
-		new[size] = ((unsigned char *)area)[size];
+	n = 0;
+	while (n < size)
+	{
+		new[n] = ((unsigned char *)area)[n];
+		n++;
+	}
+	if (null)
+		new[n] = '\0';
 	return (new);
 }
 
@@ -126,6 +132,15 @@ void	*ft_memdup(void *area, size_t size)
 		return (reset_state(state));
 */
 
+/*
+		1	2	3	4	\n	5	6	7	8
+		
+		0	1	2	3	4	5	6	7	8
+
+		9 - (4 - 0 + 1)	= 9 - 5
+						= 4
+*/
+
 char	*extract_line(t_state *state)
 {
 	char	*line;
@@ -138,16 +153,16 @@ char	*extract_line(t_state *state)
 	p = find_nl(state->remains, state->size);
 	if (!p)
 	{
-		line = ft_memdup(state->remains, state->size + 1);
+		line = ft_memdup(state->remains, state->size, 1);
 		free(state->remains);
 		state->remains = 0;
 		state->size = 0;
 		return (line);
 	}
-	line = ft_memdup(state->remains, (p - state->remains + 1) + 1);
+	line = ft_memdup(state->remains, (p - state->remains + 1), 1);
 	temp = state->remains;
 	state->size = state->size - (p - state->remains + 1);
-	state->remains = ft_memdup(p + 1, state->size + 1);
+	state->remains = ft_memdup(p + 1, state->size, 0);
 	free(temp);
 	return (line);
 }
@@ -160,7 +175,7 @@ char	*get_next_line(int fd)
 
 	buffer = ft_calloc(1, BUFFER_SIZE);
 	if (!buffer)
-		return (0);
+		return (free_pointers(arr[fd].remains, 0, 0));
 	while (1)
 	{
 		bytes_read = read(fd, buffer, BUFFER_SIZE);
@@ -192,6 +207,7 @@ char	*get_next_line(int fd)
 */
 /*
 #include <fcntl.h>
+#include <stdio.h>
 
 int	all_ended(int *ended, int len)
 {
