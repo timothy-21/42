@@ -1,0 +1,41 @@
+from sys import argv
+from typing import IO, read, close
+
+"""
+str
+int
+float
+list
+dict
+set
+tuple
+
+methods all allowed
+"""
+
+"""
+import sys,
+sys.argv,
+len(),
+open(),
+import typing,
+typing.IO,
+io.read(),
+io.close(),
+print()
+"""
+
+"""
+    Get the name of A file from command line
+    ->  Read the file contents
+    ->  Display them as the cat command would
+    ->  Add a few headers and footers as shown
+        in the example
+
+    Handle the various failure cases
+    (nonexistent files, inaccessible files, etc.)
+"""
+
+if __name__ == "__main__":
+    if len(argv) == 1:
+        print ("Usage: ft_ancient_text.py <file>")
