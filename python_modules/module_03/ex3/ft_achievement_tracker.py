@@ -11,15 +11,16 @@ set.intersection(), set.difference()
     randomly choose, number of achievements
 """
 
+
 def gen_player_achievements(list_of_achievements: list[str]) -> set[str]:
     number_of_achievements: int = random.randint(1, len(list_of_achievements))
     return set(random.sample(list_of_achievements, number_of_achievements))
-    
+
 
 if __name__ == "__main__":
     list_of_achievements:   list[str] = [
         'Crafting Genius', 'Strategist', 'World Savior',
-        'Speed Runner', 'Survivor', 'Master Explorer',
+        'Speed Runner', 'Survivor', 'Masterq Explorer',
         'Treasure Hunter', 'Unstoppable', 'First Steps',
         'Collector Supreme', 'Untouchable', 'Sharp Mind',
         'Boss Slayer', 'Hidden Path Finder'
@@ -44,7 +45,7 @@ if __name__ == "__main__":
     print("All distinct achievements:", alice | bob | charlie | dylan)
     print("")
     print("Common achievements:", alice & bob & charlie & dylan)
-
+    print("")
     print("Only Alice has:", alice - bob - charlie - dylan)
     print("Only Bob has:", bob - alice - charlie - dylan)
     print("Only Charlie has:", charlie - alice - bob - dylan)
