@@ -13,28 +13,28 @@ def test_temperature() -> None:
     try:
         print("Input data is '25'")
         print(f"Temperature is now {input_temperature('25')}°C\n")
-    except (ValueError) as error:
+    except Exception as error:
         print(f"Caught input_temperature error: {error}\n")
 
     #   abc
     try:
         print("Input data is 'abc'")
         print(f"Temperature is now {input_temperature('abc')}°C\n")
-    except (ValueError) as error:
+    except Exception as error:
         print(f"Caught input_temperature error: {error}\n")
 
     #   100
     try:
         print("Input data is '100'")
         print(f"Temperature is now {input_temperature('100')}°C\n")
-    except (ValueError) as error:
+    except Exception as error:
         print(f"Caught input_temperature error: {error}\n")
 
     #   -50
     try:
         print("Input data is '-50'")
         print(f"Temperature is now {input_temperature('-50')}°C\n")
-    except (ValueError) as error:
+    except Exception as error:
         print(f"Caught input_temperature error: {error}\n")
     print("All tests completed - program didn't crash!")
 

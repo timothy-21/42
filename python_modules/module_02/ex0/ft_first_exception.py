@@ -8,7 +8,7 @@ def test_temperature() -> None:
     print("Input data is 'abc'")
     try:
         input_temperature("abc")
-    except (ValueError) as error:
+    except Exception as error:
         print(f"Caught input_temperature error: {error}\n")
 
     print("All tests completed - program didn't crash!")

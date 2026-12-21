@@ -29,32 +29,28 @@
 
 def garden_operation(operation_number: int) -> None:
     print(f"Testing operation {operation_number}...")
-    try:
-        if operation_number == 0:
-            int("abc")
-        elif operation_number == 1:
-            1 / 0
-        elif operation_number == 2:
-            open("/non/existent/file", "r")
-        elif operation_number == 3:
-            "6" + 7
-        else:
+    if operation_number == 0:
+        int("abc")
+    elif operation_number == 1:
+        1 / 0
+    elif operation_number == 2:
+        open("/non/existent/file", "r")
+    elif operation_number == 3:
+        "6" + 7
+
+
+def test_error_types() -> None:
+    i: int = 0
+    while i < 5:
+        try:
+            garden_operation(i)
             print("Operation completed successfully")
-    except ValueError as error:
-        print(f"Caught ValueError: {error}")
-    except ZeroDivisionError as error:
-        print(f"Caught ZeroDivisionError: {error}")
-    except FileNotFoundError as error:
-        print(f"Caught FileNotFoundError: {error}")
-    except TypeError as error:
-        print(f"Caught TypeError: {error}")
+        except Exception as error:
+            print(f"Caught {error.__class__.__name__}: {error}")
+        i += 1
 
 
 if __name__ == "__main__":
     print("=== Garden Error Types Demo ===")
-    garden_operation(0)
-    garden_operation(1)
-    garden_operation(2)
-    garden_operation(3)
-    garden_operation(4)
+    test_error_types()
     print("\nAll error types tested successfully!")

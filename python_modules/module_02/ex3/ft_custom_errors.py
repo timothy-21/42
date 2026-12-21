@@ -1,5 +1,7 @@
 class GardenError(Exception):
     """A basic error for garden problems"""
+    def __init__(self, message: str = "Unknown plant error"):
+        super().__init__(message)
     pass
 
 

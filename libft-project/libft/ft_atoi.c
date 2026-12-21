@@ -6,7 +6,7 @@
 /*   By: njun-hao <njun-hao@student.42kl.edu.m      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 22:21:41 by njun-hao          #+#    #+#             */
-/*   Updated: 2026/11/25 14:32:55 by njun-hao         ###   ########.fr       */
+/*   Updated: 2026/12/21 21:36:18 by njun-hao         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,6 +40,7 @@ int	ft_atoi(const char *nptr)
 	}
 	return (number * sign);
 }
+
 /*
 #include <string.h>
 
