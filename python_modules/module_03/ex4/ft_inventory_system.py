@@ -72,7 +72,7 @@ if __name__ == "__main__":
     print(f"Total quantity of the {len(inv)} items: {total_items}")
 
     for key in inv:
-        print(f"Item sword represents "
+        print(f"Item {key} represents "
               f"{round((inv[key] * 100) / total_items, 1)}%")
         if most is None or (inv[key] > inv[most]):
             most = key
