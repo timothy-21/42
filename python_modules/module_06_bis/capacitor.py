@@ -1,8 +1,8 @@
-from ex3 import CreatureFactory, TransformCreatureFactory
+from ex3 import TransformCreatureFactory
 
 
 if __name__ == "__main__":
-    trans_factory: CreatureFactory = TransformCreatureFactory()
+    trans_factory = TransformCreatureFactory()
     base = trans_factory.create_base()
     evolved = trans_factory.create_evolved()
 

@@ -1,5 +1,5 @@
 from abc import ABC, abstractmethod
-from typing import Any
+
 
 class Creature(ABC):
     def __init__(self, name: str, type: str) -> None:
@@ -99,11 +99,11 @@ class Morphagon(Creature, TransformCapability):
 
 class CreatureFactory(ABC):
     @abstractmethod
-    def create_base(self) -> Any:
+    def create_base(self) -> Creature:
         pass
 
     @abstractmethod
-    def create_evolved(self) -> Any:
+    def create_evolved(self) -> Creature:
         pass
 
 
