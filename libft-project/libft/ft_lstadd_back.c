@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_lstadd_back.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: njun-hao <njun-hao@student.42kl.edu.m      +#+  +:+       +#+        */
+/*   By: njun-hao <njun-hao@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/25 22:42:38 by njun-hao          #+#    #+#             */
-/*   Updated: 2026/11/28 18:48:30 by njun-hao         ###   ########.fr       */
+/*   Updated: 2026/12/28 18:42:48 by njun-hao         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,14 +24,22 @@ void	ft_lstadd_back(t_list **lst, t_list *new)
 	else
 		last->next = new;
 }
+
 /*
+			head
+	val		0xn1
+	&		0xp1
+
+*/
+
+#include <stdio.h>
 int	main(void)
 {
 	t_list	*head;
 
 	head = 0;
 	ft_lstadd_back(&head, ft_lstnew("balls")); 
-	ft_lstadd_back(&head, 0); 
+	ft_lstadd_back(&head, 0);
 	ft_lstadd_back(&head, ft_lstnew("baz"));
 
 	for (int i = 0; i < 3; i++)
@@ -41,4 +49,4 @@ int	main(void)
 			head = head->next;
 	}
 }
-*/
+
