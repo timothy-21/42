@@ -58,18 +58,46 @@ class SpaceMission(BaseModel):
         return self
 
 
+# [
+#     {
+#         "member_id": "011",
+#         "name": "Sarah Connor",
+#         "rank": Rank.COMMANDER,
+#         "age": 30,
+#         "specialization": "Mission Command",
+#         "years_experience": 6
+#     },
+#     {
+#         "member_id": "001",
+#         "name": "John Smith",
+#         "rank": Rank.LIEUTENANT,
+#         "age": 30,
+#         "specialization": "Navigation",
+#         "years_experience": 6
+#     },
+#     {
+#         "member_id": "067",
+#         "name": "Alice Johnson",
+#         "rank": Rank.OFFICER,
+#         "age": 30,
+#         "specialization": "Engineering",
+#         "years_experience": 6
+#     }
+# ]
+
+
 def main() -> None:
-    # crews = [
-    #     CrewMember(member_id="001", name="Sarah Connor", rank=Rank.COMMANDER,
-    #                age=30, specialization="Mission Command",
-    #                years_experience=5),
-    #     CrewMember(member_id="002", name="John Smith", rank=Rank.LIEUTENANT,
-    #                age=31, specialization="Navigation",
-    #                years_experience=5),
-    #     CrewMember(member_id="003", name="Alice Johnson", rank=Rank.OFFICER,
-    #                age=32, specialization="Engineering",
-    #                years_experience=5)
-    # ]
+    crews = [
+        CrewMember(member_id="001", name="Sarah Connor", rank=Rank.COMMANDER,
+                   age=30, specialization="Mission Command",
+                   years_experience=5),
+        CrewMember(member_id="002", name="John Smith", rank=Rank.LIEUTENANT,
+                   age=31, specialization="Navigation",
+                   years_experience=5),
+        CrewMember(member_id="003", name="Alice Johnson", rank=Rank.OFFICER,
+                   age=32, specialization="Engineering",
+                   years_experience=5)
+    ]
     valid_mission = SpaceMission(
         mission_id="M2024_MARS",
         mission_name="Mars Colony Establishment",
@@ -77,34 +105,8 @@ def main() -> None:
         launch_date=datetime.fromisoformat("2030-05-01T00:00:00Z"),
         duration_days=900,
         budget_millions=2500.0,
-        crew=[
-            {
-                "member_id": "011",
-                "name": "Sarah Connor",
-                "rank": Rank.COMMANDER,
-                "age": 30,
-                "specialization": "Mission Command",
-                "years_experience": 6
-            },
-            {
-                "member_id": "001",
-                "name": "John Smith",
-                "rank": Rank.LIEUTENANT,
-                "age": 30,
-                "specialization": "Navigation",
-                "years_experience": 6
-            },
-            {
-                "member_id": "067",
-                "name": "Alice Johnson",
-                "rank": Rank.OFFICER,
-                "age": 30,
-                "specialization": "Engineering",
-                "years_experience": 6
-            }
-        ]
+        crew=crews
     )
-
     print("Space Mission Crew Validation")
     print("=========================================")
     print("Valid mission created:")
